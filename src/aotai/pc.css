@@ -1,0 +1,93 @@
+/* 大画面以地形和人物为中心，旅程与自由行走共用一块控制区。 */
+body:not(.walking) #passage,.soaring #passage,.guided #passage,.guided .pace,.crossing .balance,.crossing .place{display:none}
+#passage,.tools .pc-tool{height:41px;border-radius:23px;border:var(--border);background:var(--glass);backdrop-filter:blur(14px);gap:8px;padding:0 16px;letter-spacing:.05em;font-size:14px}
+#passage svg,.tools .pc-tool svg{height:19px;width:19px}
+#journey-bar{position:absolute;left:50%;bottom:0;transform:translateX(-50%);text-align:center;pointer-events:auto}
+#chapter-title{font:600 18px/1.5 var(--serif);letter-spacing:.15em;white-space:nowrap;margin-bottom:10px;text-shadow:0 2px 9px #08151e}
+.chapter-controls{display:flex;align-items:center;background:#0d1c26a6;border:var(--border);border-radius:30px;padding:4px;backdrop-filter:blur(13px)}
+#journey-bar button{height:35px;min-width:80px;padding:0 14px;border-radius:23px;font-size:13px;letter-spacing:.1em}
+#journey-bar button:hover{background:#fff2}
+#journey-bar #chapter-toggle{color:#242720;background:#ffebbb;text-shadow:none}
+#journey-bar .progress-line{height:2px;background:#ffffff44;margin-top:11px;width:85%;margin-inline:auto}
+#chapter-progress{display:block;height:100%;width:100%;background:#ffeab3;transform-origin:left}
+#walk-stats{font-size:12px;letter-spacing:.08em;font-weight:400;color:#fff5db;margin-bottom:3px}
+#travelled,#climbed{font-variant-numeric:tabular-nums}
+#walk-stats i{height:11px;display:inline-block;background:currentColor;opacity:.45;width:1px;margin:0 11px;vertical-align:middle}
+#walk-camera kbd{display:inline-grid;place-items:center;font:500 11px/1.5 system-ui;height:19px;width:20px;border:1px solid #ffffff77;border-radius:4px}
+/* 缩略图来自七个实际机位。仅打开菜单时显示，地形画布仍由同一台相机实时绘制。 */
+#clearings{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(368px,90vw);padding:8px;border-radius:19px;background:#0e191ee0;max-height:calc(100dvh - 255px);overflow:auto;overscroll-behavior:contain}
+#clearings button{isolation:isolate;position:relative;overflow:hidden;align-items:end;justify-content:start;width:100%;height:clamp(61px,10.8vh,83px);background:#192a30;padding:9px 12px;color:#fff8ed;font:600 15px/1.4 var(--serif);letter-spacing:.1em;text-shadow:0 1px 5px #000c}
+#clearings button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 20%,#07101713 38%,#071017b8),url('./landscapes.webp?inline') var(--x,0%) var(--y,0%)/200% 400%;transition:transform .35s ease,filter .26s}
+#clearings button:first-child{grid-column:1/-1}
+#clearings button:first-child::before{background-size:100% 100%,100% 400%}
+#clearings button:nth-child(odd):not(:first-child){--x:100%}
+#clearings button:nth-child(2),#clearings button:nth-child(3){--y:33.3333%}
+#clearings button:nth-child(4),#clearings button:nth-child(5){--y:66.6667%}
+#clearings button:nth-child(n+6){--y:100%}
+#clearings button:is(:hover,:focus-visible)::before{transform:scale(1.055);filter:brightness(1.21)}
+#clearings button[aria-current=true]{outline:1.5px solid #ffe1a8;outline-offset:-2px;color:#ffe8b5}
+#clearings button[aria-current=true]::after{position:absolute;top:10px;right:10px;height:7px;width:7px;box-shadow:0 0 0 3px #19253088}
+@media(prefers-reduced-motion:reduce){#clearings button::before{transition:none}}
+#hike #walk{height:43px;gap:9px;background:#111d27a3;border:1px solid #fff5;color:#fff5db;font-size:14px;letter-spacing:.07em;padding:0 22px;box-shadow:none;backdrop-filter:blur(14px);text-shadow:none}
+#hike #walk:hover{background:#423d34ba}
+#hike #walk svg{width:17px;height:18px}
+#hike .pace p{font-weight:400;letter-spacing:.06em;font-size:12px;margin-top:12px}
+#hike .balance{gap:14px}
+.walking #hike .balance button{font-size:13px}
+@media(min-width:900px){
+ .walking .brand h1{font-size:25px}
+ .walking .brand h1 span{font-size:14px}
+ .walking .tools{gap:8px}
+ .walking .tools>button,.walking .brand .circle{height:39px}
+ .walking .tools .circle,.walking .brand .circle{width:39px}
+}
+@media(max-width:1120px){
+ .walking .tools{gap:5px}
+ #passage{font-size:12px;padding:0 10px}
+ #steady span{display:none}
+ .walking #hike .pace p{font-size:11px;letter-spacing:0}
+}
+
+body:not(.walking) #photo,.photographing :is(header,#hike,#nature,#wings,.shade,#dissolve){display:none}
+#studio{position:absolute;inset:0;z-index:7;pointer-events:none;color:#fff8e9;text-shadow:0 1px 5px #0617229e}
+#studio :is(button,input,a),#finder,#album{pointer-events:auto}
+#studio button{font-size:14px;letter-spacing:.08em;gap:9px}
+#finder{position:absolute;inset:0;cursor:grab;outline:0}
+#finder:active{cursor:grabbing}
+#finder.show-grid{background:linear-gradient(90deg,transparent calc(100% - 1px),#fff6 100%),linear-gradient(transparent calc(100% - 1px),#fff6 100%);background-size:33.333333% 33.333333%}
+.camera-top,.album-head,.print-details,.film,#proofs{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.camera-top{position:absolute;top:4.2vh;left:var(--edge);right:var(--edge)}
+#photo-exit,#subjects,.photo-extras,#open-album,.capture-tools label,#save-last{display:flex;align-items:center;border-radius:24px;background:#13202ca1;backdrop-filter:blur(16px);border:var(--border);padding:5px;gap:2px}
+#subjects{position:absolute;left:50%;transform:translateX(-50%)}
+#studio #photo-exit,#subjects button,.photo-extras button{padding:0 18px;min-height:35px;border-radius:28px}
+#studio #photo-exit{height:44px}
+#subjects button[aria-pressed=true],#photo-grid[aria-pressed=true]{background:#ffeab5;color:#19232a}
+.capture-tools{position:absolute;bottom:4.5vh;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:235px 85px 235px;align-items:center;gap:12px}
+.capture-tools label{justify-self:end;min-width:180px;padding:12px 17px;gap:16px}
+#focal-length{width:114px;accent-color:#ffde99;cursor:pointer}
+#lens-value{font:500 13px/1.5 system-ui;font-variant-numeric:tabular-nums;min-width:51px}
+#shutter{width:58px;height:58px;background:#fff1ca;border-radius:50%;box-shadow:0 0 0 3px #16273588,0 0 0 5px #fff4db,0 2px 18px #01090c4d;justify-self:center}
+#shutter:hover{background:#fff}#shutter:active{transform:scale(.90)}
+.capture-tools p{grid-column:1/-1;font-size:12px;letter-spacing:.105em;margin-top:8px;text-align:center}
+#review{display:flex;gap:12px;align-items:center}
+#open-album{padding:0;position:relative;height:48px;width:69px;border-radius:6px;overflow:hidden}
+#photo-count{position:absolute;bottom:0;right:0;padding:1px 6px;background:#0a18259c;border-top-left-radius:6px;font-size:12px}
+#last-frame{width:100%;height:100%;object-fit:cover}
+#save-last{flex-direction:column;padding:7px 15px;border-radius:11px}
+#save-last small{font-size:10px;opacity:.73;font-weight:400}
+#studio a{color:#ffdf9c;text-decoration:none;font-size:13px;letter-spacing:.07em}
+#album{position:absolute;inset:0;padding:4vh var(--edge);display:grid;gap:2.4vh;grid-template-rows:auto minmax(0,1fr) auto auto;background:#08151cf7;backdrop-filter:blur(14px)}
+.album-head h2{font:600 24px var(--serif);letter-spacing:.16em}
+.album-head span{margin-right:auto;font-size:12px;opacity:.69}
+#album-close,#album-save{border:1px solid #eee5;border-radius:28px;padding:10px 23px}
+.film,.print-details{justify-content:center}
+.film{min-height:0}
+#album-image{max-width:80vw;max-height:100%;box-shadow:0 18px 34px #0004}
+#album .film button{font-size:38px;height:70px;width:52px}
+.print-details{font-size:13px;letter-spacing:.09em}
+#proofs{justify-content:safe center;overflow:auto;gap:10px}
+#proofs button{flex:none;border-radius:5px;overflow:hidden;border:2px solid transparent;opacity:.61}
+#proofs button[aria-current=true]{opacity:1;border-color:#ffdea1}
+#proofs img{width:88px;aspect-ratio:1.65;object-fit:cover}
+#notice{pointer-events:none;z-index:10}
+#headlamp[aria-pressed=true]{color:#ffdf8b}

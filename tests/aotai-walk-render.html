@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/"><link rel="icon" href="data:,"><title>徒步渲染回归</title>
+<style>body{background:#151c22;color:#ffeeba}pre{white-space:pre-wrap}canvas{width:min(96vw,1152px);aspect-ratio:16/9;display:block}</style>
+<style>@media (orientation:portrait){body{margin:0}canvas{width:100vw;height:100dvh;aspect-ratio:auto}}</style>
+<button disabled>检查七处行走、转身与资源释放</button>
+<button id="capture" disabled>查看草甸实测帧</button>
+<a id="save" download="preview-hike.jpg" hidden style="color:inherit">下载草甸实测帧</a>
+<pre role="status">准备中</pre><canvas aria-label="渲染器测试画布"></canvas>
+<script type="module">
+import {loadRelief} from '/src/aotai/relief.ts';
+import {Journey} from '/src/aotai/journey.ts';
+import {Walker,Clearing,walkPlaces} from '/src/aotai/walk.ts';
+import {loadMaterials} from '/src/aotai/meadow.ts';
+import {FlightScene} from '/src/aotai/scene.ts';
+import {skies} from '/src/aotai/weather.ts';
+const read=q=>document.querySelector(q),start=read('button'),c=read('canvas'),report=read('pre');
+const [data,mats]=await Promise.all([loadRelief(()=>{}),loadMaterials()]);
+const tour=new Journey(data),scene=new FlightScene(c,data,tour,mats),r=scene.renderer;
+scene.resize(c.clientWidth,c.clientHeight);
+function stats(){return [r.info.memory.geometries,r.info.memory.textures,r.info.programs.length];}
+function setup(i){return new Walker(new Clearing(i,tour,data),scene.river);}
+scene.drawWalk(setup(0),false,0);
+report.textContent='已准备，绘制像素 '+c.width+' × '+c.height;
+// 调用和徒步页相同的渲染入口，紧接绘制保存画布，避免启用持久帧缓冲而改变性能测试结果。
+const capture=read('#capture');
+capture.disabled=false;
+capture.onclick=()=>{
+ scene.drawWalk(setup(0),false,0);
+ const link=read('#save'),sample=new Image();
+ link.hidden=false;link.href=sample.src=c.toDataURL('image/jpeg',.94);
+ capture.disabled=true;
+ sample.alt='草甸首帧，未叠加控制栏';sample.style.width=c.clientWidth+'px';
+ document.body.append(sample);
+};
+start.disabled=false;
+start.onclick=async()=>{
+ start.disabled=capture.disabled=true;
+ const next=()=>new Promise(requestAnimationFrame);
+ const samples=[],weather=Object.keys(skies),gl=r.getContext();
+ let errors=0,peakCells=0,peakGrass=0;
+ // 不同光照和雪雨会首次编译新的着色器，近景网格也会按可见性分批上传。
+ // 先让每处完整体验五种天气，再用相同步态与机位完整复测一轮，逐次检查资源和 WebGL 错误。
+ // 帧间隔仅是浏览器回调，不能替代显卡耗时。
+ for(let k=0;k<weather.length*2;k++){
+  let max=0,calls=0,swaps=[];
+  const times=[];
+  for(let i=0;i<walkPlaces.length;i++){
+   const w=setup(i);
+   scene.weather.choose(weather[(i+k)%weather.length],true);
+   // 让晴天依次覆盖黎明、正午、深夜，其他天气随地点错开，检验同一材质反复切换。
+   scene.weather.day.seek([6.1,12,0,17.8,21][(i+2*k)%5]);
+   scene.weather.day.setFlow(true);
+   const before=performance.now();
+   scene.drawWalk(w,false,0);
+   swaps.push(Math.round(performance.now()-before));
+   let previous=await next();
+   for(let j=0;j<100;j++){
+    w.tick(.05,1);
+    scene.weather.tick(.05);
+    w.look=j<40?0:Math.PI*2*(j-40)/59;
+    scene.drawWalk(w,false,j*.05);
+    if(j%10===0){
+     const cover=scene.meadow.cover;
+     peakCells=Math.max(peakCells,cover.patches.size);
+     peakGrass=Math.max(peakGrass,cover.cache.length+Array.from(cover.patches.values()).filter(p=>p.grass).length);
+    }
+    calls=Math.max(calls,r.info.render.calls);
+    max=Math.max(max,r.info.render.triangles);
+    const stamp=await next();
+    if(j>1)times.push(stamp-previous);
+    previous=stamp;
+   }
+  }
+  times.sort((a,b)=>a-b);
+  const time=p=>times[Math.floor(p*times.length)].toFixed(1);
+  if(gl.getError()!==gl.NO_ERROR)errors++;
+  samples.push(stats().join('/'));
+  report.textContent+='\n第 '+(k+1)+' 轮 '+(k<weather.length?'预热':'复测')+' '+(100*walkPlaces.length)+' 帧，帧间隔中位和 P95 '+time(.5)+' / '+time(.95)+' ms，切景 CPU '+swaps.join('/')+' ms，最大绘制 '+calls+' 次 / '+max+' 三角形，几何/纹理/程序 '+samples[k];
+ }
+ const stable=new Set(samples.slice(weather.length)).size===1;
+ scene.dispose();
+ const freed=stats().every(n=>n===0);
+ const ok=stable&&freed&&!errors&&peakCells<=289&&peakGrass<=121;
+ report.textContent+='\n'+(ok?'PASS':'FAIL')+'，资源稳定 '+stable+'，近景格子峰值 '+peakCells+'，草地网格峰值 '+peakGrass+'，GL 异常 '+errors+'，销毁后 '+stats().join('/');
+};
+</script></html>

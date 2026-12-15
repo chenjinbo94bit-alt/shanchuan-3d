@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><link rel="icon" href="data:,"><title>徒步控制回归</title>
+<style>body{background:#0e232e;color:#fff}pre{white-space:pre-wrap}iframe{width:100%;border:0;height:55vh}button{padding:8px}</style>
+<button disabled>检查徒步控制和交互边界</button>
+<pre role="status">加载中</pre>
+<iframe title="徒步页面" src="/aotai.html"></iframe>
+<script type="module">
+// 仅对公开控件派发事件，不在生产入口留下测试接口。触控手势用合成事件检查默认行为。
+import {MountainSound} from '/src/aotai/sound.ts';
+// 测试页使用自己的 Web Audio 图，截取本应用合成的波形。输出接静音节点，不录音、不接触机器上的其它音源。
+async function checkAudio(){
+ const Real=window.AudioContext;
+ const context=new Real();
+ const study=context.createAnalyser();study.fftSize=2048;
+ const silent=context.createGain();silent.gain.value=0;
+ study.connect(silent).connect(context.destination);
+ const buffer=new Float32Array(study.fftSize);
+ const read=async(ms)=>{
+  let peak=0,samples=0;
+  const start=performance.now();
+  do{
+   await frames();study.getFloatTimeDomainData(buffer);
+   for(const v of buffer)peak=Math.max(peak,Math.abs(v));
+   samples++;
+  }while(performance.now()-start<ms&&samples<160);
+  return peak;
+ };
+ const sound=new MountainSound();
+ try{
+  await context.resume();
+  const create=context.createGain.bind(context);
+  let first=true;
+  context.createGain=()=>{
+   const gain=create();
+   if(first){
+    first=false;
+    gain.connect(study);
+    // 总线已接分析节点，屏蔽它到扬声器的直连。
+    gain.connect=()=>study;
+   }
+   return gain;
+  };
+  window.AudioContext=function(){return context;};
+  sound.enable(true);window.AudioContext=Real;
+  const wind=await read(340);
+  sound.airflow(58,.68);await read(350);
+  const rushing=await read(220);
+  // 按云端默认姿态的满速检查风声是否仍有余量。噪声峰值随采样变化，不依赖某个固定波形。
+  sound.airflow(558,.68);await read(440);
+  const surge=await read(280);
+  expect(surge>wind&&surge<1,'12 倍风切声强于山风且采样峰值低于满幅 '+surge.toFixed(6));
+  sound.setWind(false);await read(950);
+  const calm=await read(150);
+  sound.unfold();const canopy=await read(250);await read(520);
+  expect(rushing>wind&&canopy>.001&&calm<.0001,'飞行风切声、关风与开伞声峰值 '+[rushing,calm,canopy].map(x=>x.toFixed(6)).join(' / '));
+  sound.contact(1,.9,1.1);const step=await read(350);
+  await read(200);const rest=await read(125);
+  expect(wind>.0001&&calm<.0001&&step>.001&&rest<.0001,'独立关风后落脚仍有声，停步回到安静');
+  sound.setWind(true);const gust=await read(280);
+  sound.enable(false);await read(470);
+  const muted=await read(155);
+  expect(gust>.0001&&muted<.0001,'山风、关风、落脚、停步、恢复山风和总静音峰值 '+[wind,calm,step,rest,gust,muted].map(x=>x.toFixed(6)).join(' / '));
+  sound.weather(1,1.55);sound.enable(true);await read(410);
+  const rain=await read(220);
+  sound.setWind(false);await read(825);const silence=await read(140);
+  expect(rain>.003&&rain<1&&silence<.0001,'阵雨峰值和关闭风雨后的峰值 '+rain.toFixed(6)+' / '+silence.toFixed(6));
+ }finally{window.AudioContext=Real;sound.dispose();}
+}
+const btn=document.querySelector('button'),frame=document.querySelector('iframe'),out=document.querySelector('pre');
+const frames=()=>new Promise(requestAnimationFrame);
+const wait=async predicate=>{
+ const since=performance.now();
+ while(!predicate()){
+  if(performance.now()-since>7000)throw Error('界面状态等待超时');
+  await frames();
+ }
+};
+const expect=(value,label)=>{
+ if(!value)throw Error(label);
+ out.textContent+='\n通过 '+label;
+};
+const target=frame.contentWindow,$=id=>target.document.getElementById(id);
+const moving=()=>$('walk').getAttribute('aria-pressed')==='true';
+const key=(code,type='keydown')=>target.document.body.dispatchEvent(new target.KeyboardEvent(type,{code,bubbles:true,cancelable:true}));
+const tap=code=>{key(code);key(code,'keyup')};
+const wheel=()=>{
+ const event=new target.WheelEvent('wheel',{ctrlKey:true,deltaY:80,bubbles:true,cancelable:true});
+ $('flight').dispatchEvent(event);return event.defaultPrevented;
+};
+await wait(()=>$('hike')&&!$('hike').hidden);
+btn.disabled=false;out.textContent='已加载';
+btn.onclick=async()=>{
+ btn.disabled=true;
+ try{
+  await checkAudio();
+  const body=target.document.body;
+  expect(body.classList.contains('walking')&&!moving(),'首次进场静止');
+  expect(wheel()&&body.classList.contains('walking'),'徒步不让 Ctrl 滚轮缩放页面');
+  $('ambient').click();
+  const setting=name=>$('sky-presets').querySelector('[data-sky="'+name+'"]');
+  const changeWeather=name=>{$('nature-toggle').click();setting(name).click();};
+  expect(setting('auto').getAttribute('aria-pressed')==='true'&&$('show-animals').getAttribute('aria-checked')==='true','初始天气随机并显示动物');
+  for(const [i,label] of ['晴朗','流云','山雾','阵雨','飘雪'].entries()){
+   changeWeather(['clear','cloud','mist','rain','snow'][i]);
+   expect($('sky-name').textContent===label&&$('sky-mode').textContent==='手动锁定'&&$('nature-menu').hidden,'手选天气 '+label);
+  }
+  changeWeather('auto');
+  expect($('sky-name').textContent!=='飘雪'&&setting('auto').getAttribute('aria-pressed')==='true','返回随机将重新抽取天气');
+  changeWeather('rain');
+  const day=$('day-seek'),stamp=$('day-time'),flow=$('time-run');
+  const view=name=>{$('nature-toggle').click();$('time-presets').querySelector('[data-time="'+name+'"]').click();};
+  const scrub=value=>{day.value=String(value);day.dispatchEvent(new target.Event('input',{bubbles:true}));};
+  $('nature-toggle').click();day.focus();scrub(1439);
+  expect(stamp.textContent==='23:59'&&$('sky-clock').textContent==='23:59'&&$('sky-name').textContent==='阵雨'&&flow.getAttribute('aria-pressed')==='false','调时间保留天气，时钟与滑块同步停在 23:59');
+  const arrow=new target.KeyboardEvent('keydown',{key:'ArrowRight',code:'ArrowRight',bubbles:true,cancelable:true});
+  day.dispatchEvent(arrow);
+  expect(!arrow.defaultPrevented&&!moving(),'滑块方向键不触发行走或浏览器外的转头操作');
+  flow.click();await wait(()=>stamp.textContent.startsWith('00:'));flow.click();
+  expect(flow.getAttribute('aria-pressed')==='false'&&day.valueAsNumber<30,'恢复自动跨过午夜，能再次锁定');
+  $('nature-toggle').click();
+  tap('Space');view('stars');await wait(()=>stamp.textContent==='00:00');
+  expect(!moving()&&$('nature-menu').hidden&&$('sky-name').textContent==='晴朗'&&target.document.activeElement===$('flight'),'星夜观景自动停步、切晴朗并把焦点交还画布');
+  view('dawn');await wait(()=>stamp.textContent==='06:07');
+  expect(day.value==='367'&&flow.getAttribute('aria-pressed')==='false','鳌山草甸的观景时刻按山脊高度计算');
+  view('dusk');view('day');await wait(()=>stamp.textContent==='12:00');
+  expect($('time-presets').querySelector('[aria-pressed=true]').dataset.time==='day','连续切换清除旧的日落过渡');
+  view('dusk');$('nature-toggle').click();scrub(120);
+  expect(!$('time-presets').querySelector('[aria-pressed=true]')&&stamp.textContent==='02:00','拖动取消预设和正在进行的过渡');
+  $('nature-toggle').click();
+  changeWeather('rain');
+  $('nature-toggle').click();$('show-animals').click();$('nature-toggle').click();
+  expect($('show-animals').getAttribute('aria-checked')==='false'&&$('ambient').getAttribute('aria-pressed')==='false','关闭动物、手选天气保留静音');
+  key('KeyW');await frames();expect(moving(),'按 W 前行');
+  key('KeyW','keyup');expect(!moving(),'松开停步');
+  tap('Space');expect(moving(),'空格启动自动行走');
+  tap('KeyH');expect(body.classList.contains('quiet'),'隐藏界面');
+  tap('KeyH');expect(!body.classList.contains('quiet'),'恢复界面');
+  if($('steady').getAttribute('aria-pressed')==='false')$('steady').click();
+  expect($('steady').getAttribute('aria-pressed')==='true','开启平稳模式');
+  expect($('ambient').getAttribute('aria-pressed')==='false','音效静音');
+  $('about').click();expect($('info').open&&!moving(),'打开说明时停步');
+  $('wind').click();
+  expect(!$('wind').checked&&$('ambient').getAttribute('aria-pressed')==='false','调整山风不会覆盖总静音');
+  $('close').click();
+  await frames();
+  $('walk').click();target.dispatchEvent(new target.Event('blur'));
+  expect(!moving(),'失焦时终止行走');
+  $('location').click();
+  const last=$('clearings').lastElementChild;
+  last.click();
+  await wait(()=>$('landmark').textContent===last.textContent);
+  expect(!moving()&&$('clearings').hidden,'切换地点后停止并收起菜单');
+  $('perspective').click();
+  // 进度和剖面在同一渲染帧提交，等待可见结果，不能只看同步修改的样式。
+  await wait(()=>$('seek').value==='96000');
+  expect(!body.classList.contains('walking')&&$('seek').value==='96000','徒步位置关联全景终点');
+  expect(!$('nature').getClientRects().length,'空中全景不叠加天气与动物控制层');
+  expect(wheel()&&target.document.querySelector('[data-mode="orbit"]').getAttribute('aria-pressed')==='true','全景中滚轮由轨道相机接管');
+  $('perspective').click();
+  expect(body.classList.contains('walking')&&$('landmark').textContent==='拔仙台','从全景返回徒步');
+  expect(!$('wind').checked,'切场景和返回徒步保留山风偏好');
+  // 从最后一处徒步场景进入翼装，验证共享画布的控制权移交与按键清理。
+  const phase=()=>$('wings').dataset.phase;
+  $('walk').click();$('wingsuit').click();
+  expect(phase()==='ready'&&$('air-stage').textContent.includes('拔仙台')&&!moving(),'在当前场景起跳并停止自动步行');
+  expect($('sky-name').textContent==='阵雨'&&$('show-animals').getAttribute('aria-checked')==='false','切地点、全景和翼装保留天气及野生动物设置');
+  $('nature-toggle').click();$('show-animals').click();
+  target.document.body.dispatchEvent(new target.KeyboardEvent('keydown',{code:'Escape',key:'Escape',bubbles:true,cancelable:true}));
+  expect($('nature-menu').hidden&&!$('wings').hidden&&$('show-animals').getAttribute('aria-checked')==='true','Esc 只收起天气面板，动物已重新开启');
+  expect(target.document.activeElement===$('flight'),'关闭天气面板，空格键交还场景');
+  changeWeather('snow');
+  expect(target.document.activeElement===$('flight'),'选择天气后仍可用空格控制翼装');
+  expect(stamp.textContent==='02:00'&&flow.getAttribute('aria-pressed')==='false','锁定的时间跨徒步、全景、翼装保持');
+  view('stars');await wait(()=>stamp.textContent==='00:00');
+  expect(phase()==='ready'&&$('sky-name').textContent==='晴朗','起飞前观星不触发起跳');
+  expect(wheel()&&phase()==='ready','飞行界面不触发浏览器缩放');
+  const external=()=>$('air-chase').getAttribute('aria-pressed')==='true';
+  expect($('air-label').textContent==='云端起飞'&&$('air-height').textContent==='1500'&&external(),'默认云端一千五百米俯瞰');
+  $('air-eyes').click();await frames();
+  expect(!external()&&$('air-eyes').getAttribute('aria-pressed')==='true','点选第一人称');
+  tap('KeyC');await frames();await frames();
+  expect(external()&&$('wings').classList.contains('following'),'按 C 恢复高空跟拍');
+  $('air-origin').click();await frames();
+  expect($('air-label').textContent==='跃出山脊'&&$('air-height').textContent==='0'&&!$('wings').classList.contains('following'),'切换到原始山脊地面');
+  tap('Space');
+  expect(phase()==='leap'&&$('air-origin').hidden,'山脊仍保留跃下、展翼过程');
+  key('ShiftLeft');await wait(()=>phase()==='glide'&&$('air-boost').getAttribute('aria-pressed')==='true');
+  expect(!$('air-boost').hidden,'山脊起跳时可提前按住 Shift，展翼后生效');
+  await wait(()=>$('air-stage').textContent==='近地限速');
+  expect($('boost-label').textContent!=='12×'&&$('air-boost').getAttribute('aria-pressed')==='true','起跳后按住加速，山坡附近显示实际限速');
+  tap('KeyR');$('air-origin').click();await frames();
+  expect($('air-height').textContent==='1500'&&phase()==='ready','重置后可返回云端');
+  tap('Space');await wait(()=>phase()==='glide');
+  expect(Number($('air-height').textContent)>1400&&$('air-origin').hidden,'起飞读数来自空中位置，飞行中锁定出发点');
+  const speedNow=()=>Number($('air-speed').textContent),boosting=()=>$('air-boost').getAttribute('aria-pressed')==='true';
+  expect(!$('air-boost').hidden&&!boosting(),'重置后进入滑翔，加速按钮可用且不残留加速');
+  // 界面每隔约 65 毫秒刷新一次，第一段末尾没有停顿，低帧率下可能跳过恰好 418 的读数。
+  key('ShiftLeft');await wait(()=>speedNow()>=395);
+  expect(boosting()&&speedNow()<650,'按住左 Shift 先平滑经过 2.5 倍附近');
+  key('ShiftRight');key('ShiftLeft','keyup');await wait(()=>speedNow()===2007);
+  expect(boosting()&&$('boost-label').textContent==='12×'&&$('air-stage').textContent==='极速滑翔','只松开一侧 Shift 继续提速到 12 倍');
+  key('ShiftRight','keyup');await wait(()=>speedNow()===167);
+  expect(!boosting()&&$('boost-label').textContent==='按住加速','松开两侧 Shift 恢复正常滑翔');
+  key('ShiftRight');await wait(()=>speedNow()===2007);
+  key('KeyD');await frames();target.dispatchEvent(new target.Event('blur'));
+  expect(phase()==='paused'&&!$('air-reset').hidden&&!boosting()&&$('air-boost').hidden,'加速转弯时失焦暂停并释放按键');
+  view('day');
+  expect(stamp.textContent==='12:00'&&phase()==='paused','暂停飞行时观景立即生效并保持暂停');
+  changeWeather('mist');
+  expect(phase()==='paused'&&$('sky-name').textContent==='山雾','暂停时可手选天气，保留暂停状态');
+  const speed=$('air-speed').textContent,height=$('air-height').textContent;
+  tap('KeyC');await frames();await frames();
+  expect(!external()&&speed===$('air-speed').textContent&&height===$('air-height').textContent,'暂停切换第一人称不改变速度和高度');
+  $('air-chase').click();await frames();
+  expect(external()&&phase()==='paused','暂停切回俯瞰不会擅自继续');
+  $('air-action').click();await wait(()=>speedNow()<175);
+  expect(!boosting(),'失焦后重新开始不会保持加速');
+  $('about').click();$('close').click();await frames();
+  expect(phase()==='paused','关闭说明不擅自继续飞行');
+  $('air-reset').click();expect(phase()==='ready','暂停时回到起跳点');
+  $('air-action').click();await wait(()=>phase()==='glide');
+  key('ShiftLeft');await wait(()=>speedNow()===2007);
+  tap('Space');await wait(()=>phase()==='canopy');
+  expect(!boosting()&&$('air-boost').hidden&&speedNow()<75,'加速中开伞不会误触伞下加速下降');
+  key('ShiftLeft','keyup');
+  $('air-action').click();
+  expect($('air-action').getAttribute('aria-pressed')==='true','手动开伞后加速下降');
+  $('suit-back').click();
+  expect(!$('hike').hidden&&$('wings').hidden&&!moving()&&$('landmark').textContent==='拔仙台','原地返回徒步，不残留飞行操控');
+  expect($('ambient').getAttribute('aria-pressed')==='false'&&!$('wind').checked,'翼装保留声音设置');
+  // 同页的片段跳转不重载入口。先在徒步页，再在全景中验证同一条直达链接。
+  target.location.hash='wingsuit';await wait(()=>!$('wings').hidden);
+  expect(phase()==='ready','同一标签从徒步直达翼装起跳点');
+  $('suit-back').click();
+  expect(!target.location.hash&&!$('hike').hidden,'退出后清除翼装片段');
+  $('perspective').click();target.location.hash='wingsuit';
+  await wait(()=>!$('wings').hidden);
+  expect(phase()==='ready'&&body.classList.contains('soaring'),'从全景再次直达翼装');
+  target.location.hash='';await wait(()=>$('wings').hidden);
+  expect(!$('hike').hidden,'离开翼装片段返回徒步');
+  out.textContent+='\nPASS';
+ }catch(e){out.textContent+='\nFAIL '+e;}
+};
+</script></html>

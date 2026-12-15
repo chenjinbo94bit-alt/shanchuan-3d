@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><base href="/"><link rel="icon" href="data:,"><title>鳌太线 PC 实景检查</title>
+<style>body{margin:0;background:#152127}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas></canvas>
+<script type="module">
+import * as T from 'three';
+import {loadRelief} from '/src/aotai/relief.ts';
+import {Crossing} from '/src/aotai/passage.ts';
+import {Journey} from '/src/aotai/journey.ts';
+import {Walker,Clearing} from '/src/aotai/walk.ts';
+import {loadMaterials} from '/src/aotai/meadow.ts';
+import {FlightScene} from '/src/aotai/scene.ts';
+const [field,mats]=await Promise.all([loadRelief(()=>{}),loadMaterials()]);
+const tour=new Journey(field);
+const scene=new FlightScene(document.querySelector('canvas'),field,tour,mats),renderer=scene.renderer;
+scene.resize(innerWidth,innerHeight);
+scene.weather.day.seek(9,false);scene.weather.day.setFlow(false);
+const view={
+ scene,field,tour,T,
+ location(index){
+  this.w=new Walker(new Clearing(index,tour,field),scene.river);this.w.free();
+  this.frame(0);
+ },
+ frame(seconds,dt=1/60){
+  scene.drawWalk(this.w,false,seconds,dt);
+ },
+ crossing(t){
+  if(this.w.path.index!==5)this.location(5);
+  const start=this.w.path,end=new Clearing(6,tour,field);
+  const pass=new Crossing(field,start.ground(start.place.length),end.ground(0),scene.river);
+  pass.progress=t;scene.weather.day.seek(13.5+t*.68);
+  scene.drawCrossing(pass,t*9);
+ },
+ animal(which,offset,target,seconds=0,fov=36){
+  this.frame(seconds);
+  const group=scene.animals.group.children[which],cam=scene.camera;
+  cam.position.copy(group.localToWorld(new T.Vector3(...offset)));
+  cam.lookAt(group.localToWorld(new T.Vector3(...target)));
+  cam.fov=fov;cam.near=.00014;cam.updateProjectionMatrix();cam.updateMatrixWorld();
+  scene.mountains.setView(cam,1,0,false);
+  renderer.render(scene.scene,cam);
+ },
+ // 菜单仅用七个机位的实机缩略图。重新取图沿用 WebGL 光照与地形，不需要外部素材或额外解码器。
+ postcards(){
+  const out=document.createElement('canvas'),w=352,h=162;
+  out.width=w*2;out.height=h*4;
+  const ctx=out.getContext('2d');
+  const poses=[
+   [0,6.17,0,.09,'clear'],[1,8.38,-.2,.075,'cloud'],[2,9.73,.09,.035,'clear'],
+   [5,11.3,.24,-.016,'clear'],[6,13.41,.076,-.06,'clear'],
+   [3,16.15,.035,-.015,'clear'],[4,22.23,-.51,.47,'clear']
+  ];
+  poses.forEach(([i,hour,look,tilt,sky],k)=>{
+   const width=k===0?2*w:w;
+   scene.resize(width*2,h*2);
+   scene.weather.choose(sky,true);scene.weather.day.seek(hour);
+   this.location(i);
+   Object.assign(this.w,{look,tilt,third:false});
+   this.frame(2.26+k);
+   ctx.drawImage(renderer.domElement,k&&k%2===0?w:0,Math.ceil(k/2)*h,width,h);
+  });
+  return out.toDataURL('image/webp',.86);
+ },
+ stats(){
+  const {memory,render}=renderer.info;
+  return {...memory,calls:render.calls,triangles:render.triangles,programs:renderer.info.programs.length,
+   patches:scene.meadow.cover.patches.size,pool:scene.meadow.cover.cache.length,stream:scene.stream.sections.size};
+ },
+ // 强制回读一个像素，避免仅用请求动画回调的速度推断 GPU 已完成一帧。
+ sync(){
+  const gl=renderer.getContext();
+  gl.readPixels(1,1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+  return gl.getError();
+ }
+};
+view.location(0);window.pc=view;
+
+// 用真实树干、山石和相机积分复现长距离前进。分段让出主线程，只抽帧渲染，
+// 因而报告的是固定步长下的通行和碰撞结果，不能当成浏览器每秒渲染帧数。
+async function checkWalking(full){
+ const output=document.createElement('pre');
+ output.style.cssText='position:fixed;top:1em;left:1em;background:#09191dda;color:white;padding:1.25em;font:15px/1.7 monospace';
+ document.body.append(output);
+ output.style.maxHeight='85vh';output.style.overflow='auto';
+ output.textContent='按指定方向各快走 1 公里 · 步长 1/60 秒\n';
+ let passed=true,total=0,lost=0,ground=0,blocked=0;
+ for(const heading of full?[0,90,-90,180]:[0])for(const i of [0,1,2,5,6,3,4]){
+  view.location(i);
+  view.w.look=heading*Math.PI/180;
+  const {w}=view,{meadow,obstacles,chase,camera}=scene;
+  let ticks=0,hidden=0,clipped=0,underground=0,error=0;
+  while(ticks<41000&&w.travelled<1001){
+   w.wander(1/60,1,0,true,obstacles);
+   const p=w.foot;
+   const visible=chase.frame(camera,w,false,1/60,obstacles);
+   const at=camera.position;
+   if(!visible)hidden++;
+   else if(obstacles.clearance(chase.aim,at)<.91)clipped++;
+   if(at.y-field.height(at.x,at.z)<.000185)underground++;
+   if(Math.floor(p.x*100)!==meadow.cover.col||Math.floor(p.z*100)!==meadow.cover.row){
+    meadow.cover.show(w.path,p,false);
+   }
+   if(++ticks%900===0)await new Promise(requestAnimationFrame);
+  }
+  view.frame(ticks/60);
+  error=view.sync();
+  const ok=w.travelled>=1000&&!underground&&!clipped&&!error&&hidden<ticks*.01;
+  passed&&=ok;
+  total+=ticks;lost+=hidden;ground+=underground;blocked+=clipped;
+  output.textContent+=[w.path.place.name,heading+'°',Math.round(w.travelled)+' m',ticks+' 次',hidden+' 次贴近',
+    clipped+' 次受阻',underground+' 次入地','GL '+error,ok?'✓':'×'].join(' · ')+'\n';
+  output.scrollTop=output.scrollHeight;
+  await new Promise(requestAnimationFrame);
+ }
+ output.textContent+=[total+' 次采样',lost+' 次贴近',blocked+' 次受阻',ground+' 次入地',passed?'PASS':'FAIL'].join(' · ');
+ output.scrollTop=output.scrollHeight;
+}
+const check=new URLSearchParams(location.search).get('check');
+if(check!==null)checkWalking(check==='full');
+</script></html>

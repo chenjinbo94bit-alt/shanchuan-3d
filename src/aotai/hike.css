@@ -1,0 +1,114 @@
+/* 徒步时让地平线和脚下无遮拦。原飞越控制只在空中显示，两种模式共用画布。 */
+.walking :is(.camera,#anchors,.lenses,#hud,#cinema),body:not(.walking) :is(#ambient,#hike),.flat #perspective,.failed #perspective,
+#ambient[aria-pressed=true] .mute,#ambient[aria-pressed=false] .waves,.touch-tip,#walk[aria-pressed=true] .boots,#walk[aria-pressed=false] .halt{display:none}
+.walking{--edge:clamp(22px,3.25vw,70px);--glass:#141b2052;--border:1px solid #fff9e844}
+.walking .shade{background:linear-gradient(#0b182b62,transparent 21%,transparent 64%,#0c111c94),radial-gradient(ellipse at 50% 48%,transparent 55%,#0c111d26)}
+.walking .brand h1{font-size:27px}
+.walking .brand h1 span{font-size:16px}
+.walking .brand p{display:none}
+.walking header{top:calc(3.8vh + env(safe-area-inset-top))}
+.walking .circle{width:41px;height:41px}
+.walking .tools{gap:10px}
+#perspective{border:var(--border);border-radius:30px;background:var(--glass);backdrop-filter:blur(14px);height:41px;gap:8px;min-width:85px;font-size:14px;letter-spacing:.08em;pointer-events:auto}
+#perspective svg{width:19px}
+#hike{position:absolute;inset:auto max(var(--edge),env(safe-area-inset-right)) calc(5vh + env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));display:flex;justify-content:space-between;align-items:end;pointer-events:none;text-shadow:0 1px 5px #060e15bb;transition:opacity .3s}
+#hike button,#clearings{pointer-events:auto}
+#hike button{white-space:nowrap;text-shadow:inherit}
+#location{font:600 clamp(26px,2.45vw,45px)/1.4 var(--serif);letter-spacing:.13em;gap:9px}
+#location svg{width:18px;border-radius:50%;background:#1521294a;border:1px solid #fff9;stroke-width:2px;height:18px}
+#location[aria-expanded=true] svg{transform:rotate(180deg)}
+#hike p{font-size:12px;color:#fcf7edc9;letter-spacing:.07em;margin-top:8px}
+#clearings{position:absolute;left:0;bottom:calc(100% + 14px);padding:6px;background:#101f26d9;backdrop-filter:blur(20px);border:var(--border);border-radius:16px;box-shadow:0 8px 24px #081c2526}
+#clearings button{height:44px;width:165px;justify-content:space-between;padding:0 16px;border-radius:11px;font-size:15px;letter-spacing:.09em}
+#clearings button[aria-current=true]{color:#ffe2a0}
+#clearings button[aria-current=true]:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pace{position:absolute;bottom:0;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+#hike #walk{height:52px;margin:auto;gap:12px;padding:0 30px 0 27px;border-radius:30px;background:#fff0cc;color:#2b251d;font-size:16px;font-weight:600;letter-spacing:.12em;box-shadow:0 3px 15px #18191021,0 0 0 3px #1b150b16,0 0 0 4px #fff8e180;touch-action:none;text-shadow:none;-webkit-touch-callout:none}
+#hike #walk[aria-pressed=true]{background:#0a191d69;color:#fffaee;backdrop-filter:blur(15px);box-shadow:0 0 0 1px #fff6}
+#hike .pace p{margin-top:16px;color:#fffcf5;font-size:13px}
+.balance{display:flex;gap:21px;align-items:center}
+.balance button{height:42px;min-width:38px;gap:8px}
+.balance svg{filter:drop-shadow(0 1px 3px #081a22)}
+#steady[aria-pressed=true]{color:var(--gold)}
+.wind-control{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;white-space:nowrap}
+.wind-control input{width:18px;height:18px;flex:none;margin:0;accent-color:var(--gold)}
+.wind-control span{font-size:12px;line-height:1.6;color:#aec4c2;white-space:normal}
+body:not(.walking) .wind-control{display:none}
+#dissolve{position:absolute;inset:0;background:#182634;opacity:0;pointer-events:none;z-index:5;transition:opacity .4s ease}
+#dissolve.cover{opacity:1;pointer-events:auto}
+.walking .brand,.walking .balance,.walking .place,.walking header,.walking .pace p{transition:opacity .4s}
+.walking.moving .pace p{opacity:0}
+.walking.moving #hike #walk{opacity:.8}
+.walking.moving #hike #walk svg{width:15px}
+.walking.moving #hike #walk:is(:hover,:focus-visible){opacity:1}
+.walking.moving :is(.balance,.place,header):not(:hover,:focus-within){opacity:.55}
+.walking.quiet :is(header,#hike,.shade){visibility:hidden}
+.walking.quiet #hike button{pointer-events:none}
+@media(hover:hover){
+ #clearings button:hover,#perspective:hover,.walking .circle:hover{background:#192933bf}
+ #hike #walk[aria-pressed=false]:hover{background:#fff9e6;color:#172928}
+ .balance button:hover,#location:hover{color:var(--gold)}
+}
+@media(max-width:980px){
+ header{gap:10px}
+ body:not(.walking) .brand h1 span{display:none}
+ body:not(.walking) #perspective{min-width:56px;height:36px;font-size:13px}
+ body:not(.walking) #perspective svg{display:none}
+}
+@media(pointer:coarse),(max-width:720px){
+ .touch-tip{display:inline}.keytip{display:none}
+}
+@media(max-width:730px){
+ .walking{--edge:16px}
+ .walking header{gap:6px;flex-wrap:nowrap;top:calc(15px + env(safe-area-inset-top))}
+ .walking .brand{gap:10px}.walking .brand h1{font-size:22px}.walking .brand h1 span{display:none}
+ .walking .circle,#perspective{width:35px;height:35px}
+ .walking .tools{gap:6px}
+ #perspective{min-width:58px;font-size:13px}
+ #perspective svg{display:none}
+ #steady span{display:none}
+ .balance{gap:5px}
+ #hike p{font-size:10px;letter-spacing:.01em}
+ #hike .pace p{font-size:11px}
+ #hike #walk{font-size:14px;padding:0 19px;height:45px;gap:7px}
+ #clearings button{height:39px}
+}
+@media(max-width:650px) and (orientation:portrait){
+ #hike{bottom:calc(3.5vh + env(safe-area-inset-bottom));align-items:center}
+ .place,.balance{margin-bottom:119px}
+ .place{margin-left:5px}
+ #hike #walk{height:49px;padding:0 28px}
+ .walking .shade{background:linear-gradient(#071a315c,transparent 24%,transparent 55%,#09141990)}
+}
+@media(max-width:385px){
+ .walking{--edge:10px}
+ .walking .brand{gap:5px}.walking .tools{gap:4px}
+ .walking .circle{width:32px;height:32px}
+ .walking .brand h1{font-size:19px}
+ #perspective,body:not(.walking) #perspective{min-width:42px;height:31px;font-size:11px}
+ .tools{gap:3px}
+ .balance{gap:0}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #hike{bottom:calc(12px + env(safe-area-inset-bottom))}
+ #location{font-size:21px}
+ #hike #walk{font-size:13px;padding:0 15px;height:38px}
+ #hike .pace p,#hike p{margin-top:7px;font-size:10px}
+ #clearings{max-height:55vh;overflow:auto}
+ #clearings button{height:34px}
+ .walking .brand h1 span{display:none}
+ .walking header{top:calc(12px + env(safe-area-inset-top))}
+ .balance{gap:4px}
+}
+
+@media(max-width:440px){
+ body:not(.walking) .brand p{display:none}
+ body:not(.walking) header{column-gap:3px}
+ body:not(.walking) .tools{gap:4px}
+ body:not(.walking) .brand{gap:5px}
+ body:not(.walking) .brand h1{font-size:20px}
+ body:not(.walking) .lenses{margin-inline:auto}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body:not(.walking) .brand h1 span,body:not(.walking) .brand p{display:none}
+}

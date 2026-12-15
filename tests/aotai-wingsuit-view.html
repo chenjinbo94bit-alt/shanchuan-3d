@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><base href="/"><title>翼装山景 · 固定机位对比</title>
+<style>body{background:#13242e;color:white;margin:0;font:14px sans-serif}div{padding:6px}button{margin:4px;padding:6px 14px}canvas{display:block;width:100vw;height:calc(100dvh - 60px)}</style>
+<div><span></span><select aria-label="测试时刻">
+ <option value="0">固定机位</option><option value="1">高空开场</option><option value="2">滑翔中段</option>
+ <option value="3">低空掠过</option><option value="4">开伞前</option><option value="5">接地前</option>
+ <option value="6">金雕掠过</option><option value="7">徒步观察</option><option value="8">山脊起跳</option>
+</select>
+<select aria-label="测试天气" id="sky"></select>
+<select aria-label="测试昼夜" id="sun">
+ <option value="day">白昼</option><option value="dawn">日出</option><option value="dusk">日落</option><option value="stars">星夜</option>
+</select>
+<button id="sample">五地对照</button>
+<label><input type="checkbox" id="boost">按住加速</label>
+<output></output></div><canvas aria-label="固定视角地形对照"></canvas>
+<script type="module">
+import {loadRelief} from '/src/aotai/relief.ts';
+import {Journey,angle} from '/src/aotai/journey.ts';
+import {Clearing,Walker,places} from '/src/aotai/walk.ts';
+import {skies} from '/src/aotai/weather.ts';
+import {Wingsuit} from '/src/aotai/wingsuit.ts';
+import {loadMaterials} from '/src/aotai/meadow.ts';
+import {vista,clockText} from '/src/aotai/daylight.ts';
+import {previewSky} from '/src/aotai/wing-camera.ts';
+import {FlightScene} from '/src/aotai/scene.ts';
+const [field,mats]=await Promise.all([loadRelief(()=>{}),loadMaterials()]);
+const c=document.querySelector('canvas'),journey=new Journey(field),scene=new FlightScene(c,field,journey,mats);
+// 固定地表位置、高度、时间、水平朝向和镜头俯角，以便区分渲染变化和摄影机差异。
+let index=0;
+const select=document.querySelector('select');
+const sun=document.querySelector('#sun'),sky=document.querySelector('#sky'),boost=document.querySelector('#boost');
+for(const [key,value] of Object.entries(skies))sky.add(new Option(value.name,key));
+function draw(i){
+ index=i;
+ const t=Number(select.value);
+ scene.weather.choose(sky.value,true);
+ scene.resize(c.clientWidth,c.clientHeight);
+ if(t===7){
+  const walker=new Walker(new Clearing(i,journey,field));
+  const eye=walker.pose(false);
+  scene.drawWalk(walker,false,0);
+  const hour=scene.watchHour(sun.value,eye.position);
+  scene.weather.day.seek(hour);
+  const sight=vista(sun.value,hour);
+  if(sight){walker.look=sight.yaw-eye.yaw;walker.tilt=sight.pitch-eye.pitch;}
+  scene.drawWalk(walker,false,0);
+  document.querySelector('output').textContent=places[i].name+'　徒步 '+clockText(hour);
+  return;
+ }
+ const flight=new Wingsuit(new Clearing(i,journey,field),t&&t!==8?'cloud':'ridge');
+ let site=new Clearing(i,journey,field,flight.start);
+ if(!t){
+  flight.clearance=1500;
+  flight.position.y+=1.5;
+ }else if(t>1&&t!==8){
+  flight.jump();
+  const agl=[0,0,670,220,95,7][t];
+  // 只控制拨到的时刻，速度、滑翔与自动开伞都走生产逻辑，以便对照雨雾中地面是否清楚。
+  while(flight.airborne&&(t===6?flight.elapsed<2.6:flight.clearance>agl)&&flight.elapsed<250)flight.tick(.05,0,0,boost.checked);
+  if(t===5)site=new Clearing(i,journey,field,{x:flight.position.x,z:flight.position.z,heading:flight.heading,landing:true});
+ }
+ const eye=flight.position.clone();eye.y+=.00165;
+ const view={flight,site,look:0,tilt:t?0:.45-50*angle,settle:1,chase:t?1:0};
+ scene.drawWings(view,false,flight.elapsed);
+ const hour=scene.watchHour(sun.value,eye);
+ scene.weather.day.seek(hour);
+ if(t===1||t===8)previewSky(view,vista(sun.value,hour,t===1),true);
+ scene.drawWings(view,false,flight.elapsed);
+ document.querySelector('output').textContent=places[i].name+'　'+Math.round(flight.clearance)+' m　'+(t?flight.elapsed.toFixed(1)+' s':'俯角 50°')+'　'+c.width+' × '+c.height;
+}
+for(const [i,p] of places.entries()){
+ const b=document.createElement('button');
+ b.textContent=p.name;
+ b.onclick=()=>draw(i);
+ document.querySelector('span').append(b);
+}
+// 在同一渲染器内逐个取景并立即取样，便于检查太阳是否被近景遮挡、星带与地平线是否连续。
+document.querySelector('#sample').onclick=()=>{
+ const before=index,key=sun.value;
+ const grid=document.createElement('canvas'),ctx=grid.getContext('2d');
+ const w=380,h=144;
+ grid.width=3*w;grid.height=5*h;
+ grid.style.cssText='position:fixed;inset:0;margin:auto;width:min(100vw,158.33dvh);height:auto;cursor:pointer;';
+ grid.onclick=()=>grid.remove();
+ for(let i=0;i<places.length;i++){
+  for(const [col,value] of ['dawn','dusk','stars'].entries()){
+   sun.value=value;
+   draw(i);
+   const scaled=w*c.height/c.width;
+   ctx.drawImage(c,0,(scaled-h)*.5*c.width/w,c.width,c.width*h/w,col*w,i*h,w,h);
+   ctx.fillStyle='#fff';ctx.shadowColor='#000';ctx.shadowBlur=3;
+   ctx.font='13px sans-serif';
+   ctx.fillText(places[i].name+'  '+clockText(scene.weather.day.hour),col*w+6,i*h+17);
+  }
+ }
+ sun.value=key;draw(before);
+ document.body.append(grid);
+};
+sun.onchange=sky.onchange=boost.onchange=select.onchange=window.onresize=()=>draw(index);
+draw(0);
+</script></html>

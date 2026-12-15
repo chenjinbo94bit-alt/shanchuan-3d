@@ -1,0 +1,3233 @@
+[
+  {
+    "id": "himalaya",
+    "name": "喜马拉雅山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      86,
+      29
+    ],
+    "bounds": [
+      74,
+      26,
+      97,
+      36
+    ],
+    "summary": "沿青藏高原南缘呈向南突出的弧形延伸，西起南迦帕尔巴特，东至雅鲁藏布江大拐弯处的南迦巴瓦。世界最高峰珠穆朗玛峰位于其中段。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "弧形，主体近东西向"
+      },
+      {
+        "label": "分布",
+        "value": "青藏高原南缘"
+      },
+      {
+        "label": "代表山峰",
+        "value": "珠穆朗玛峰"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "中科院：喜马拉雅山脉（范围与走向）",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692386.html"
+      }
+    ],
+    "priority": 1,
+    "schematic": true,
+    "path": [
+      [
+        74.59,
+        35.24
+      ],
+      [
+        75.8,
+        34.1
+      ],
+      [
+        77,
+        32.8
+      ],
+      [
+        78.5,
+        31.5
+      ],
+      [
+        80.6,
+        30.2
+      ],
+      [
+        82,
+        29.6
+      ],
+      [
+        83.6,
+        28.8
+      ],
+      [
+        85,
+        28.3
+      ],
+      [
+        86.925,
+        27.988
+      ],
+      [
+        88.15,
+        27.7
+      ],
+      [
+        89.4,
+        27.85
+      ],
+      [
+        91,
+        28
+      ],
+      [
+        92.5,
+        28.25
+      ],
+      [
+        94,
+        28.65
+      ],
+      [
+        95.06,
+        29.63
+      ]
+    ]
+  },
+  {
+    "id": "kunlun",
+    "name": "昆仑山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      87,
+      36
+    ],
+    "bounds": [
+      75,
+      34,
+      100,
+      39
+    ],
+    "summary": "横贯中国西部，构成青藏高原北部的重要山地骨架。西部邻接塔里木盆地，东部延至柴达木盆地南侧，沿线高山、冰川与高原盆地相间。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "总体东西向"
+      },
+      {
+        "label": "分布",
+        "value": "新疆南缘、西藏北部至青海"
+      },
+      {
+        "label": "代表山峰",
+        "value": "公格尔山（西端山群）"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "中科院：青藏高原与周缘山地",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692375.html"
+      }
+    ],
+    "priority": 1,
+    "schematic": true,
+    "path": [
+      [
+        76,
+        38.2
+      ],
+      [
+        79,
+        36.5
+      ],
+      [
+        82,
+        35.7
+      ],
+      [
+        86,
+        35.8
+      ],
+      [
+        90,
+        36
+      ],
+      [
+        94,
+        35.8
+      ],
+      [
+        98,
+        35.5
+      ]
+    ]
+  },
+  {
+    "id": "tianshan",
+    "name": "天山山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      85,
+      43
+    ],
+    "bounds": [
+      74,
+      40,
+      97,
+      46
+    ],
+    "summary": "横亘新疆中部，把准噶尔盆地与塔里木盆地分隔在南北两侧。山间冰雪与降水为周边河流、绿洲提供重要水源。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "近东西向"
+      },
+      {
+        "label": "分布",
+        "value": "中亚至新疆中部；本图示意中国境内段"
+      },
+      {
+        "label": "代表山峰",
+        "value": "托木尔峰"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "中科院：天山山脉与两侧盆地",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692379.html"
+      }
+    ],
+    "priority": 1,
+    "schematic": true,
+    "path": [
+      [
+        75,
+        40.5
+      ],
+      [
+        78,
+        41.6
+      ],
+      [
+        80.5,
+        42.1
+      ],
+      [
+        83,
+        43.2
+      ],
+      [
+        86,
+        43.3
+      ],
+      [
+        89,
+        43.8
+      ],
+      [
+        92,
+        43.5
+      ],
+      [
+        95.5,
+        43
+      ]
+    ]
+  },
+  {
+    "id": "altai",
+    "name": "阿尔泰山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      88,
+      48
+    ],
+    "bounds": [
+      85,
+      45,
+      93,
+      50
+    ],
+    "summary": "由西北向东南跨越亚洲内陆，南侧连接准噶尔盆地。中国境内主要为山系中段南坡，是新疆北部高山森林与草原分布的重要地区。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "西北—东南"
+      },
+      {
+        "label": "分布",
+        "value": "新疆北部与哈萨克斯坦、俄罗斯、蒙古相邻山地"
+      },
+      {
+        "label": "代表山峰",
+        "value": "友谊峰"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        86.4,
+        49.1
+      ],
+      [
+        87.8,
+        49.2
+      ],
+      [
+        89,
+        48.2
+      ],
+      [
+        90.2,
+        47
+      ],
+      [
+        91.5,
+        46
+      ]
+    ]
+  },
+  {
+    "id": "qilian",
+    "name": "祁连山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      99,
+      38.3
+    ],
+    "bounds": [
+      94,
+      36,
+      104,
+      40.5
+    ],
+    "summary": "位于青藏高原东北缘，由多列平行山岭与谷地组成，北侧为河西走廊。黑河、疏勒河等河流发源于山区，滋养山前绿洲。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "西北—东南"
+      },
+      {
+        "label": "分布",
+        "value": "青海东北部、甘肃西部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "团结峰"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://www.gswbj.gov.cn/a/2024/09/10/22010.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "国家林草局：祁连山与周边水系",
+        "url": "https://www.forestry.gov.cn/c/www/mlzgxczrbhd/149760.jhtml"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        95,
+        39.5
+      ],
+      [
+        96.6,
+        39
+      ],
+      [
+        98,
+        38.7
+      ],
+      [
+        99.5,
+        38.2
+      ],
+      [
+        101,
+        37.6
+      ],
+      [
+        103,
+        36.7
+      ]
+    ]
+  },
+  {
+    "id": "hengduan",
+    "name": "横断山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      99.5,
+      29
+    ],
+    "bounds": [
+      97,
+      23,
+      104,
+      33
+    ],
+    "summary": "位于青藏高原东南缘，是多列南北向山脉的总称。金沙江、澜沧江和怒江等大河穿行其间，形成山岭与深谷相间的地貌。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "多列山岭总体南北向"
+      },
+      {
+        "label": "分布",
+        "value": "川西、滇西与藏东"
+      },
+      {
+        "label": "代表山峰",
+        "value": "贡嘎山"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      }
+    ],
+    "priority": 1,
+    "schematic": true,
+    "path": [
+      [
+        98.8,
+        32.2
+      ],
+      [
+        99.1,
+        31
+      ],
+      [
+        99.5,
+        29.6
+      ],
+      [
+        99.6,
+        28.1
+      ],
+      [
+        99.5,
+        26.5
+      ],
+      [
+        99.1,
+        24.6
+      ]
+    ]
+  },
+  {
+    "id": "tanggula",
+    "name": "唐古拉山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      92,
+      33
+    ],
+    "bounds": [
+      89,
+      31,
+      97,
+      35
+    ],
+    "summary": "横贯西藏北部，一部分山段成为青海与西藏的界山。长江、澜沧江和怒江的源区分布在这片高山及其邻近地区。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "西北—东南，西段近东西向"
+      },
+      {
+        "label": "分布",
+        "value": "西藏北部与青海西南部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "各拉丹冬峰"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        89.4,
+        33.8
+      ],
+      [
+        91.1,
+        33.7
+      ],
+      [
+        92.6,
+        33.5
+      ],
+      [
+        93.8,
+        32.8
+      ],
+      [
+        95,
+        32.2
+      ],
+      [
+        96.2,
+        31.4
+      ]
+    ]
+  },
+  {
+    "id": "gangdise",
+    "name": "冈底斯山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      84,
+      31
+    ],
+    "bounds": [
+      78,
+      28.5,
+      90,
+      33
+    ],
+    "summary": "横贯西藏西南部，大致与南侧喜马拉雅山平行。它是藏北内流水系与南侧外流水系的重要分水岭，山地东端衔接念青唐古拉山。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "总体西北—东南，与喜马拉雅山大致平行"
+      },
+      {
+        "label": "分布",
+        "value": "雅鲁藏布江以北、西藏西南部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "冈仁波齐"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "中科院：冈底斯山脉",
+        "url": "https://www.igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692385.html"
+      },
+      {
+        "title": "地理学报：冈底斯山研究区范围与水系",
+        "url": "https://www.geog.com.cn/CN/abstract/article/0375-5444/42496"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        79.2,
+        32.7
+      ],
+      [
+        80.2,
+        32
+      ],
+      [
+        81.3,
+        31.1
+      ],
+      [
+        83.2,
+        31
+      ],
+      [
+        85,
+        30.8
+      ],
+      [
+        87,
+        30.6
+      ],
+      [
+        89.4,
+        30.2
+      ]
+    ]
+  },
+  {
+    "id": "qinling",
+    "name": "秦岭",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      108.5,
+      33.7
+    ],
+    "bounds": [
+      104,
+      32,
+      113,
+      35.5
+    ],
+    "summary": "横贯中国中部，是黄河与长江水系之间的重要分水岭。山脉南北的气候和植被差异明显，构成中国南北自然地理过渡带的重要部分。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "近东西向"
+      },
+      {
+        "label": "分布",
+        "value": "甘肃东南、陕西南部至河南西部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "太白山"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://www.earthsciencefrontiers.net.cn/CN/Y2025/V32/I6/245"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "地理研究：秦岭降水与植被分区",
+        "url": "https://www.dlyj.ac.cn/CN/abstract/article/1000-0585/48805"
+      },
+      {
+        "title": "淮南市自然资源局：中国地形地貌概况",
+        "url": "https://zrzyj.huainan.gov.cn/content/article/96972082"
+      }
+    ],
+    "priority": 1,
+    "schematic": true,
+    "path": [
+      [
+        104.5,
+        34.1
+      ],
+      [
+        106,
+        34
+      ],
+      [
+        107.8,
+        33.9
+      ],
+      [
+        109.2,
+        33.7
+      ],
+      [
+        110.5,
+        33.8
+      ],
+      [
+        112,
+        33.6
+      ]
+    ]
+  },
+  {
+    "id": "greater-khingan",
+    "name": "大兴安岭",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      122,
+      48
+    ],
+    "bounds": [
+      117,
+      42,
+      126,
+      54
+    ],
+    "summary": "纵贯中国东北西部，是内蒙古高原与东北平原之间的重要界山。山地总体呈东北—西南走向，构成我国地势第二、三级阶梯之间的一段过渡。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "东北—西南"
+      },
+      {
+        "label": "分布",
+        "value": "内蒙古东部与黑龙江西北部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "黄岗梁"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://www.earthsciencefrontiers.net.cn/CN/Y2025/V32/I6/245"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "淮南市自然资源局：中国地形地貌概况",
+        "url": "https://zrzyj.huainan.gov.cn/content/article/96972082"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        123.2,
+        53
+      ],
+      [
+        123,
+        51.5
+      ],
+      [
+        122.5,
+        50
+      ],
+      [
+        121.5,
+        48.5
+      ],
+      [
+        120.3,
+        47
+      ],
+      [
+        119.1,
+        45.5
+      ],
+      [
+        118.2,
+        43.5
+      ]
+    ]
+  },
+  {
+    "id": "taihang",
+    "name": "太行山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      113.7,
+      37.5
+    ],
+    "bounds": [
+      111.5,
+      34.5,
+      116.5,
+      41
+    ],
+    "summary": "位于山西高原与华北平原之间，山地总体呈东北—西南走向。它是中国地势第二、三级阶梯之间的重要界山。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "东北—西南"
+      },
+      {
+        "label": "分布",
+        "value": "山西与河北、河南之间，北接北京西部山地"
+      },
+      {
+        "label": "代表山峰",
+        "value": "小五台山"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://www.earthsciencefrontiers.net.cn/CN/Y2025/V32/I6/245"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "淮南市自然资源局：中国地形地貌概况",
+        "url": "https://zrzyj.huainan.gov.cn/content/article/96972082"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        115.5,
+        40.3
+      ],
+      [
+        114.9,
+        39.4
+      ],
+      [
+        114.3,
+        38.5
+      ],
+      [
+        113.7,
+        37.5
+      ],
+      [
+        113.4,
+        36.4
+      ],
+      [
+        112.7,
+        35.3
+      ]
+    ]
+  },
+  {
+    "id": "changbai",
+    "name": "长白山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      127.7,
+      43
+    ],
+    "bounds": [
+      124,
+      40,
+      131,
+      46.5
+    ],
+    "summary": "东北东部多列平行山岭组成的山系，延及朝鲜半岛北部。长白山天池所在的白头山山体是代表性火山地貌，也是第二松花江的源区。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "东北—西南"
+      },
+      {
+        "label": "分布",
+        "value": "中国东北东部山地，延及朝鲜半岛北部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "白头山（长白山主峰山体）"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://cnern.ac.cn/eWebEditor/uploadfile/2010429162621995.pdf"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "宁夏水利厅：松花江源区",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718496.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        130,
+        45.8
+      ],
+      [
+        129,
+        44.7
+      ],
+      [
+        128.2,
+        43.5
+      ],
+      [
+        128.1,
+        42.1
+      ],
+      [
+        126.4,
+        41.3
+      ],
+      [
+        125,
+        40.6
+      ]
+    ]
+  },
+  {
+    "id": "wuyi",
+    "name": "武夷山脉",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      117.1,
+      27
+    ],
+    "bounds": [
+      115,
+      24,
+      119,
+      29
+    ],
+    "summary": "沿福建、江西相接地区呈东北—西南走向，是中国东南部的重要山地。黄岗山所在的北段保存有典型的中亚热带森林生态系统。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "东北—西南"
+      },
+      {
+        "label": "分布",
+        "value": "福建与江西相接山地"
+      },
+      {
+        "label": "代表山峰",
+        "value": "黄岗山"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://www.earthsciencefrontiers.net.cn/CN/Y2025/V32/I6/245"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "国家林草局：武夷山国家公园基本情况",
+        "url": "https://www.forestry.gov.cn/u/cms/www/202404/12180229zi7w.pdf"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        118.4,
+        28.5
+      ],
+      [
+        117.7,
+        27.9
+      ],
+      [
+        117.1,
+        27.2
+      ],
+      [
+        116.6,
+        26.5
+      ],
+      [
+        116.1,
+        25.6
+      ],
+      [
+        115.7,
+        24.7
+      ]
+    ]
+  },
+  {
+    "id": "nanling",
+    "name": "南岭",
+    "kind": "range",
+    "aliases": [],
+    "center": [
+      112.3,
+      25.3
+    ],
+    "bounds": [
+      109,
+      24,
+      116,
+      27
+    ],
+    "summary": "横贯湘赣南部与粤桂北部，由多条山岭组成。它是长江与珠江两大水系的分水岭，也是湘江、赣江、北江等河流的重要水源区。",
+    "facts": [
+      {
+        "label": "走向",
+        "value": "总体东西向，多条山岭组成"
+      },
+      {
+        "label": "分布",
+        "value": "湖南、江西南部与广东、广西北部"
+      },
+      {
+        "label": "代表山峰",
+        "value": "猫儿山"
+      }
+    ],
+    "sources": [
+      {
+        "title": "中国主要山脉与地形参考",
+        "url": "https://www.earthsciencefrontiers.net.cn/CN/Y2025/V32/I6/245"
+      },
+      {
+        "title": "地形与山脉走向",
+        "url": "https://www.locpg.gov.cn/zggq/2014-01/04/c_125956312_2.htm"
+      },
+      {
+        "title": "南方丘陵山地带生态保护和修复规划",
+        "url": "https://www.gov.cn/zhengce/zhengceku/2022-01/16/5668537/files/4bf60bd301d2442c866f684af33533c9.pdf"
+      }
+    ],
+    "priority": 2,
+    "schematic": true,
+    "path": [
+      [
+        109.5,
+        25.7
+      ],
+      [
+        110.5,
+        25.8
+      ],
+      [
+        111.5,
+        25.3
+      ],
+      [
+        112.6,
+        25
+      ],
+      [
+        113.6,
+        25
+      ],
+      [
+        114.5,
+        25.1
+      ],
+      [
+        115.4,
+        25.5
+      ]
+    ]
+  },
+  {
+    "id": "everest",
+    "name": "珠穆朗玛峰",
+    "kind": "peak",
+    "aliases": [
+      "珠峰",
+      "Everest"
+    ],
+    "center": [
+      86.925,
+      27.988
+    ],
+    "bounds": [
+      85.7,
+      27.2,
+      88,
+      28.8
+    ],
+    "summary": "世界最高峰；2020年中尼共同公布雪面高程8848.86米。",
+    "facts": [
+      {
+        "label": "所属山系",
+        "value": "喜马拉雅山脉"
+      },
+      {
+        "label": "位置",
+        "value": "中国西藏与尼泊尔边界上的界峰"
+      },
+      {
+        "label": "高程口径",
+        "value": "2020年公布的雪面高程"
+      }
+    ],
+    "sources": [
+      {
+        "title": "外交部：中尼共同宣布珠峰高程",
+        "url": "https://www.mfa.gov.cn/gjhdq_676201/gj_676203/yz_676205/1206_676812/xgxw_676818/202012/t20201208_9301006.shtml"
+      },
+      {
+        "title": "GIS教材：珠穆朗玛峰近似经纬度",
+        "url": "https://oss0.changxianggu.com/book/chapter/269_9787040614022.pdf"
+      }
+    ],
+    "priority": 1,
+    "elevation": 8848.86
+  },
+  {
+    "id": "k2",
+    "name": "乔戈里峰",
+    "kind": "peak",
+    "aliases": [
+      "K2",
+      "Chogori"
+    ],
+    "center": [
+      76.513,
+      35.882
+    ],
+    "bounds": [
+      75.4,
+      35.1,
+      77.6,
+      36.6
+    ],
+    "summary": "喀喇昆仑山脉最高峰，常称K2。",
+    "facts": [
+      {
+        "label": "所属山系",
+        "value": "喀喇昆仑山脉"
+      },
+      {
+        "label": "位置",
+        "value": "中国新疆与巴基斯坦实际控制的吉尔吉特—巴尔蒂斯坦地区交界"
+      },
+      {
+        "label": "高程",
+        "value": "8611米"
+      }
+    ],
+    "sources": [
+      {
+        "title": "叶城县人民政府：乔戈里峰",
+        "url": "https://www.xjyc.gov.cn/ycx/c109125/201012/90ed2bd9e9f940d392decc354b2c2f85.shtml"
+      },
+      {
+        "title": "外交部：中巴边界内部调查",
+        "url": "https://www.mfa.gov.cn/web/wjb_673085/zzjg_673183/bjhysws_674671/bhly_674679/201805/P020210829637553185848.pdf"
+      },
+      {
+        "title": "维基百科：乔戈里峰近似定位参考",
+        "url": "https://zh.wikipedia.org/wiki/%E5%96%AC%E6%88%88%E9%87%8C%E5%B3%B0"
+      }
+    ],
+    "priority": 2,
+    "elevation": 8611
+  },
+  {
+    "id": "gongga",
+    "name": "贡嘎山",
+    "kind": "peak",
+    "aliases": [
+      "木雅贡嘎",
+      "Minya Konka"
+    ],
+    "center": [
+      101.879,
+      29.595
+    ],
+    "bounds": [
+      100.9,
+      28.8,
+      102.8,
+      30.4
+    ],
+    "summary": "横断山区大雪山的代表高峰；采用2023年公告高程7508.9米。",
+    "facts": [
+      {
+        "label": "所属山系",
+        "value": "横断山系·大雪山"
+      },
+      {
+        "label": "位置",
+        "value": "四川省甘孜藏族自治州康定市与泸定县交界"
+      },
+      {
+        "label": "高程口径",
+        "value": "自然资源部2023年公告"
+      }
+    ],
+    "sources": [
+      {
+        "title": "贡嘎山等9座山峰高程数据公布",
+        "url": "https://www.forestry.gov.cn/c/www/kjkjxw/529581.jhtml"
+      },
+      {
+        "title": "中国的山脉（仅山系关系）",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692387.html"
+      },
+      {
+        "title": "康定市政府：贡嘎山位置（不采用旧高程与经度笔误）",
+        "url": "https://www.kangding.gov.cn/kdsrmzf/c100547/201907/62b3d9f8f29e4c5a93363e6618f7e0bf.shtml"
+      },
+      {
+        "title": "山峰数据库：贡嘎山近似经纬度",
+        "url": "https://www.peakwiki.org/peak.php?pid=7"
+      }
+    ],
+    "priority": 2,
+    "elevation": 7508.9
+  },
+  {
+    "id": "yushan",
+    "name": "玉山",
+    "kind": "peak",
+    "aliases": [
+      "玉山主峰",
+      "Yushan"
+    ],
+    "center": [
+      120.957,
+      23.47
+    ],
+    "bounds": [
+      120.4,
+      23,
+      121.5,
+      24
+    ],
+    "summary": "玉山主峰为台湾岛最高峰。",
+    "facts": [
+      {
+        "label": "所属山系",
+        "value": "玉山山脉"
+      },
+      {
+        "label": "位置",
+        "value": "台湾南投县信义乡、嘉义县阿里山乡与高雄市桃源区交界"
+      },
+      {
+        "label": "高程",
+        "value": "3952米"
+      }
+    ],
+    "sources": [
+      {
+        "title": "玉山国家公园：玉山百岳",
+        "url": "https://www.ysnp.gov.tw/StaticPage/Mountain"
+      },
+      {
+        "title": "玉山国家公园全区地图",
+        "url": "https://www.ysnp.gov.tw/ckfinder/userfiles/files/1A%E7%8E%89%E5%B1%B1%E5%85%A8%E5%8D%805M%281%29.pdf"
+      },
+      {
+        "title": "维基百科：玉山近似经纬度",
+        "url": "https://zh.wikipedia.org/wiki/%E7%8E%89%E5%B1%B1"
+      }
+    ],
+    "priority": 2,
+    "elevation": 3952
+  },
+  {
+    "id": "yangtze",
+    "name": "长江",
+    "kind": "river",
+    "aliases": [
+      "长江干流",
+      "金沙江",
+      "通天河",
+      "Yangtze"
+    ],
+    "center": [
+      112,
+      30
+    ],
+    "bounds": [
+      90,
+      24,
+      123,
+      35
+    ],
+    "summary": "从青藏高原东流入海，连接高原、盆地与平原。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "唐古拉山各拉丹冬地区；沱沱河为传统正源"
+      },
+      {
+        "label": "流经",
+        "value": "干流经青、藏、滇、川、渝、鄂、湘、赣、皖、苏、沪"
+      },
+      {
+        "label": "汇入",
+        "value": "东海"
+      },
+      {
+        "label": "代表支流",
+        "value": "雅砻江、岷江、嘉陵江、汉江"
+      }
+    ],
+    "sources": [
+      {
+        "title": "长江地理资料",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692425.html"
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "id": "yellow",
+    "name": "黄河",
+    "kind": "river",
+    "aliases": [
+      "黄河干流",
+      "Yellow River"
+    ],
+    "center": [
+      109,
+      36
+    ],
+    "bounds": [
+      95,
+      32,
+      120,
+      42
+    ],
+    "summary": "河道呈巨大“几”字形，流经黄土高原后进入华北平原。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "青藏高原巴颜喀拉山北麓"
+      },
+      {
+        "label": "流经",
+        "value": "青、川、甘、宁、内蒙古、陕、晋、豫、鲁"
+      },
+      {
+        "label": "汇入",
+        "value": "山东沿海注入渤海"
+      },
+      {
+        "label": "代表支流",
+        "value": "渭河、汾河、洮河、湟水"
+      }
+    ],
+    "sources": [
+      {
+        "title": "黄河地理资料",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202112/t20211201_3176821.html"
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "id": "pearl",
+    "name": "珠江水系",
+    "kind": "river",
+    "aliases": [
+      "珠江",
+      "西江",
+      "Pearl River"
+    ],
+    "center": [
+      110,
+      24
+    ],
+    "bounds": [
+      102,
+      21,
+      116,
+      27
+    ],
+    "summary": "西江、北江、东江共同组成的水系，不能等同于一条单线河道。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "西江主源南盘江发源于云南马雄山"
+      },
+      {
+        "label": "流经",
+        "value": "流域涉及滇、黔、桂、粤、湘、赣及越南部分地区"
+      },
+      {
+        "label": "汇入",
+        "value": "珠江三角洲多个河口注入南海"
+      },
+      {
+        "label": "代表支流",
+        "value": "西江、北江、东江；西江支流有柳江、郁江"
+      }
+    ],
+    "sources": [
+      {
+        "title": "珠江水系地理资料",
+        "url": "https://zjhy.mot.gov.cn/hudongjl/requestion/202312/t20231204_3962002.html"
+      },
+      {
+        "title": "珠江主源马雄山",
+        "url": "https://wcb.yn.gov.cn/html/2020/gongzuodongtai_1123/47472.html"
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "id": "amur",
+    "name": "黑龙江",
+    "kind": "river",
+    "aliases": [
+      "阿穆尔河",
+      "Amur"
+    ],
+    "center": [
+      129,
+      49
+    ],
+    "bounds": [
+      120,
+      45,
+      142,
+      54
+    ],
+    "summary": "东北亚跨境大河，部分河段为中俄界河。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "额尔古纳河与石勒喀河汇合后称黑龙江"
+      },
+      {
+        "label": "流经",
+        "value": "中俄边境段及俄罗斯远东"
+      },
+      {
+        "label": "汇入",
+        "value": "鄂霍次克海一侧的河口水域"
+      },
+      {
+        "label": "代表支流",
+        "value": "松花江、乌苏里江、结雅河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "黑龙江地理资料",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692419.html"
+      },
+      {
+        "title": "地理学报：东北区国际河流水系",
+        "url": "https://www.dlyj.ac.cn/CN/article/downloadArticleFile.do?attachType=PDF&id=21091"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "songhua",
+    "name": "松花江",
+    "kind": "river",
+    "aliases": [
+      "Songhua"
+    ],
+    "center": [
+      127,
+      46
+    ],
+    "bounds": [
+      119,
+      41,
+      133,
+      52
+    ],
+    "summary": "嫩江与第二松花江汇合后向东，最终注入黑龙江。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "南源为长白山天池；北源嫩江源出大兴安岭伊勒呼里山"
+      },
+      {
+        "label": "流经",
+        "value": "吉林、黑龙江等地；流域还涉及内蒙古"
+      },
+      {
+        "label": "汇入",
+        "value": "同江附近注入黑龙江"
+      },
+      {
+        "label": "代表支流",
+        "value": "嫩江、牡丹江、呼兰河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "松花江地理资料",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718496.html"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "liao",
+    "name": "辽河",
+    "kind": "river",
+    "aliases": [
+      "Liao"
+    ],
+    "center": [
+      123,
+      42
+    ],
+    "bounds": [
+      116,
+      40,
+      125,
+      45
+    ],
+    "summary": "西辽河与东辽河汇合后南流，进入辽河平原。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "西源由老哈河、西拉木伦河组成，另有东辽河"
+      },
+      {
+        "label": "流经",
+        "value": "内蒙古东部、吉林西部及辽宁；源流伸及河北"
+      },
+      {
+        "label": "汇入",
+        "value": "经双台子河河口注入渤海辽东湾"
+      },
+      {
+        "label": "代表支流",
+        "value": "东辽河、西辽河、柳河、绕阳河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "辽河地理资料",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692420.html"
+      },
+      {
+        "title": "宁夏水利厅：辽河现代分流格局",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718501.html"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "hai",
+    "name": "海河水系",
+    "kind": "river",
+    "aliases": [
+      "海河",
+      "Hai River"
+    ],
+    "center": [
+      116,
+      38.8
+    ],
+    "bounds": [
+      111,
+      35,
+      119,
+      42
+    ],
+    "summary": "华北主要水系；历史汇流格局已因独立入海河道建设而改变。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "各支流源出太行山、燕山及相邻高原"
+      },
+      {
+        "label": "流经",
+        "value": "京津冀及晋等地山地和平原"
+      },
+      {
+        "label": "汇入",
+        "value": "海河干流在天津入渤海，多条分洪河道另行入海"
+      },
+      {
+        "label": "代表支流",
+        "value": "永定河、大清河、子牙河、北运河、南运河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "海河水系地理资料",
+        "url": "https://slt.nx.gov.cn/xxgk_281/fdzdgknr/slkp/jhzl/202104/t20210409_2718471.html"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "huai",
+    "name": "淮河",
+    "kind": "river",
+    "aliases": [
+      "淮水",
+      "Huai"
+    ],
+    "center": [
+      116,
+      32.5
+    ],
+    "bounds": [
+      112,
+      30.5,
+      121,
+      35
+    ],
+    "summary": "淮河下游经洪泽湖分流，兼有入江和直接入海通道。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "河南桐柏山"
+      },
+      {
+        "label": "流经",
+        "value": "河南、安徽、江苏；源区邻湖北"
+      },
+      {
+        "label": "汇入",
+        "value": "经入江水道汇入长江，另经入海水道等注入黄海"
+      },
+      {
+        "label": "代表支流",
+        "value": "沙颍河、涡河、淠河、史河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "淮河地理资料",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692422.html"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "mekong",
+    "name": "澜沧江",
+    "kind": "river",
+    "aliases": [
+      "湄公河",
+      "Mekong",
+      "Lancang"
+    ],
+    "center": [
+      98,
+      28
+    ],
+    "bounds": [
+      93,
+      21,
+      102,
+      34
+    ],
+    "summary": "中国境内称澜沧江，出境后称湄公河。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "青海杂多县唐古拉山区"
+      },
+      {
+        "label": "流经",
+        "value": "青海、西藏、云南；下游进入东南亚"
+      },
+      {
+        "label": "汇入",
+        "value": "湄公河三角洲注入南海"
+      },
+      {
+        "label": "代表支流",
+        "value": "昂曲、子曲、漾濞江"
+      }
+    ],
+    "sources": [
+      {
+        "title": "澜沧江地理资料",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692418.html"
+      },
+      {
+        "title": "澜沧江及昂曲流域概况",
+        "url": "https://big5.mee.gov.cn/gate/big5/www.mee.gov.cn/ywgz/hjyxpj/jsxmhjyxpj/xmslqk/201808/W020180824577698033170.pdf"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "salween",
+    "name": "怒江",
+    "kind": "river",
+    "aliases": [
+      "潞江",
+      "萨尔温江",
+      "Salween"
+    ],
+    "center": [
+      97,
+      28
+    ],
+    "bounds": [
+      90,
+      23,
+      100,
+      33
+    ],
+    "summary": "穿行横断山区，入缅甸后称萨尔温江。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "西藏唐古拉山南麓"
+      },
+      {
+        "label": "流经",
+        "value": "西藏、云南及下游缅甸"
+      },
+      {
+        "label": "汇入",
+        "value": "经萨尔温江注入安达曼海"
+      },
+      {
+        "label": "代表支流",
+        "value": "姐曲、枯柯河、南定河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "怒江地理资料",
+        "url": "https://www.shuizhishi.cn/c/2020-04-09/521815.shtml"
+      }
+    ],
+    "priority": 2
+  },
+  {
+    "id": "brahmaputra",
+    "name": "雅鲁藏布江",
+    "kind": "river",
+    "aliases": [
+      "雅江",
+      "Yarlung Tsangpo",
+      "Brahmaputra"
+    ],
+    "center": [
+      90,
+      29.3
+    ],
+    "bounds": [
+      81,
+      27,
+      97,
+      31.5
+    ],
+    "summary": "沿西藏南部东流，在东端大拐弯后转向南。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "喜马拉雅山北麓冰川源区；不同资料对具体正源有差异"
+      },
+      {
+        "label": "流经",
+        "value": "西藏南部；出境后流经印度、孟加拉国"
+      },
+      {
+        "label": "汇入",
+        "value": "下游经布拉马普特拉河，与恒河水系汇合后入孟加拉湾"
+      },
+      {
+        "label": "代表支流",
+        "value": "拉萨河、尼洋河、年楚河、帕隆藏布"
+      }
+    ],
+    "sources": [
+      {
+        "title": "雅鲁藏布江地理资料",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cnszy/202009/t20200910_5692416.html"
+      },
+      {
+        "title": "西藏外事办：雅鲁藏布江",
+        "url": "https://wsb.xizang.gov.cn/xzjx/lyjd/201107/t20110713_100958.html"
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "id": "tarim",
+    "name": "塔里木河",
+    "kind": "river",
+    "aliases": [
+      "Tarim"
+    ],
+    "center": [
+      84,
+      40.5
+    ],
+    "bounds": [
+      77,
+      37,
+      89.5,
+      42
+    ],
+    "summary": "塔里木盆地内流河；下游水流连通受来水与生态输水影响。",
+    "facts": [
+      {
+        "label": "源头",
+        "value": "阿克苏河、叶尔羌河、和田河等源流汇合"
+      },
+      {
+        "label": "流经",
+        "value": "新疆塔里木盆地北缘并转向东南"
+      },
+      {
+        "label": "汇入",
+        "value": "尾闾为台特玛湖，不入海"
+      },
+      {
+        "label": "代表支流",
+        "value": "主要源流：阿克苏河、叶尔羌河、和田河"
+      }
+    ],
+    "sources": [
+      {
+        "title": "塔里木河地理资料",
+        "url": "https://aka.cern.ac.cn/content?id=51018"
+      }
+    ],
+    "priority": 1
+  },
+  {
+    "id": "tibetan-plateau",
+    "name": "青藏高原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      88,
+      33
+    ],
+    "bounds": [
+      74,
+      26,
+      104,
+      40
+    ],
+    "summary": "位于中国西南部，以广阔高原面、高山与盆地共同构成。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "高原"
+      },
+      {
+        "label": "分布",
+        "value": "中国地势第一级阶梯"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 1,
+    "schematic": true
+  },
+  {
+    "id": "inner-mongolian-plateau",
+    "name": "内蒙古高原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      112,
+      44
+    ],
+    "bounds": [
+      105,
+      40,
+      123,
+      50
+    ],
+    "summary": "分布于中国北部，地表包括草原、荒漠与盆地。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "高原"
+      },
+      {
+        "label": "分布",
+        "value": "大兴安岭以西，中国北部"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "loess-plateau",
+    "name": "黄土高原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      109,
+      37
+    ],
+    "bounds": [
+      100,
+      33.5,
+      115,
+      41
+    ],
+    "summary": "厚层黄土覆盖，侵蚀形成塬、梁、峁及沟谷地貌。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "高原"
+      },
+      {
+        "label": "分布",
+        "value": "太行山以西、秦岭以北一带"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "yungui-plateau",
+    "name": "云贵高原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      104,
+      26
+    ],
+    "bounds": [
+      99,
+      23,
+      110,
+      29
+    ],
+    "summary": "横跨云南东部和贵州等地，山地、盆地与岩溶地貌相间。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "高原"
+      },
+      {
+        "label": "分布",
+        "value": "中国西南部，地势第二级阶梯"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "tarim-basin",
+    "name": "塔里木盆地",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      83,
+      39
+    ],
+    "bounds": [
+      75,
+      35.5,
+      90,
+      43
+    ],
+    "summary": "天山与昆仑山之间的大型内陆盆地，内部有塔克拉玛干沙漠。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "盆地"
+      },
+      {
+        "label": "分布",
+        "value": "新疆南部"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 1,
+    "schematic": true
+  },
+  {
+    "id": "junggar-basin",
+    "name": "准噶尔盆地",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      86,
+      45.5
+    ],
+    "bounds": [
+      82,
+      43,
+      91,
+      48
+    ],
+    "summary": "位于天山以北、阿尔泰山以南。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "盆地"
+      },
+      {
+        "label": "分布",
+        "value": "新疆北部"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "sichuan-basin",
+    "name": "四川盆地",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      106,
+      30.5
+    ],
+    "bounds": [
+      102,
+      27.5,
+      110.5,
+      33.5
+    ],
+    "summary": "四川东部与重庆一带的盆地，周缘为山地。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "盆地"
+      },
+      {
+        "label": "分布",
+        "value": "中国西南，长江上游"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 1,
+    "schematic": true
+  },
+  {
+    "id": "qaidam-basin",
+    "name": "柴达木盆地",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      95,
+      37.5
+    ],
+    "bounds": [
+      90,
+      35,
+      100,
+      40
+    ],
+    "summary": "青藏高原内部盆地，戈壁、盐湖等地貌广布。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "盆地"
+      },
+      {
+        "label": "分布",
+        "value": "青海西北部"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "northeast-plain",
+    "name": "东北平原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      125,
+      46
+    ],
+    "bounds": [
+      119,
+      40,
+      134,
+      49.5
+    ],
+    "summary": "包括松嫩平原、辽河平原与三江平原等平原区。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "平原"
+      },
+      {
+        "label": "分布",
+        "value": "东北地区主要山地之间"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "north-china-plain",
+    "name": "华北平原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      116,
+      36
+    ],
+    "bounds": [
+      112,
+      32,
+      120,
+      40.5
+    ],
+    "summary": "黄河、海河、淮河等河流共同塑造的广大冲积平原。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "平原"
+      },
+      {
+        "label": "分布",
+        "value": "太行山以东、燕山以南"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "yangtze-plain",
+    "name": "长江中下游平原",
+    "kind": "landform",
+    "aliases": [],
+    "center": [
+      115,
+      30
+    ],
+    "bounds": [
+      110,
+      27,
+      122,
+      33
+    ],
+    "summary": "沿长江中下游分布，由江汉、洞庭湖、鄱阳湖等平原及长江三角洲组成。 图中标签位置及聚焦范围仅作示意。",
+    "facts": [
+      {
+        "label": "地貌类型",
+        "value": "平原"
+      },
+      {
+        "label": "分布",
+        "value": "长江中下游沿江地带"
+      }
+    ],
+    "sources": [
+      {
+        "title": "香港教育局：我国地形",
+        "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/pshe/national-geography/national-geography-resource-portal/Info_Sheet_02-relief-chi.pdf"
+      },
+      {
+        "title": "中科院：中国地貌",
+        "url": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html"
+      }
+    ],
+    "priority": 2,
+    "schematic": true
+  },
+  {
+    "id": "taishan",
+    "name": "泰山",
+    "kind": "peak",
+    "aliases": [
+      "东岳",
+      "东岳泰山",
+      "岱宗",
+      "岱山",
+      "五岳",
+      "玉皇顶",
+      "名山"
+    ],
+    "center": [
+      117.10305,
+      36.25703
+    ],
+    "bounds": [
+      116.96305,
+      36.14703,
+      117.24305,
+      36.36703
+    ],
+    "summary": "东岳泰山位于山东中部。玉皇顶是泰山主峰，可从周边平原向山地的明显抬升观察其地势。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "玉皇顶"
+      },
+      {
+        "label": "所在地区",
+        "value": "山东泰安"
+      },
+      {
+        "label": "所属山地",
+        "value": "泰山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列玉皇顶高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=533"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "故宫博物院：泰山与五岳",
+        "url": "https://www.dpm.org.cn/lemmas/242672.html"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1532.7
+  },
+  {
+    "id": "huashan",
+    "name": "华山",
+    "kind": "peak",
+    "aliases": [
+      "西岳",
+      "西岳华山",
+      "落雁峰",
+      "华山南峰",
+      "五岳",
+      "南峰（落雁峰）",
+      "名山"
+    ],
+    "center": [
+      110.07808,
+      34.47776
+    ],
+    "bounds": [
+      109.93808,
+      34.36776,
+      110.21808,
+      34.58776
+    ],
+    "summary": "西岳华山位于秦岭北缘，北侧面向渭河平原。南峰是华山最高峰，山体陡峭，峰谷高差明显。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "南峰（落雁峰）"
+      },
+      {
+        "label": "所在地区",
+        "value": "陕西华阴"
+      },
+      {
+        "label": "所属山地",
+        "value": "秦岭北缘华山"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列南峰（落雁峰）高程；独立于地形夸张倍率。"
+      },
+      {
+        "label": "地形精度",
+        "value": "陡峰的DEM采样与独立公告海拔存在差异，标签为公开近似位置；三维模型不呈现测绘级峰顶形态。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=732"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      }
+    ],
+    "priority": 2,
+    "elevation": 2154.9
+  },
+  {
+    "id": "hengshan-south",
+    "name": "衡山",
+    "kind": "peak",
+    "aliases": [
+      "南岳",
+      "南岳衡山",
+      "五岳",
+      "祝融峰",
+      "名山"
+    ],
+    "center": [
+      112.6897,
+      27.29722
+    ],
+    "bounds": [
+      112.5497,
+      27.18722,
+      112.8297,
+      27.40722
+    ],
+    "summary": "南岳衡山的主体呈东北—西南走向，祝融峰为其主峰。这里的衡山在湖南，与山西的北岳恒山是两座不同的山。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "祝融峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "湖南衡阳南岳区"
+      },
+      {
+        "label": "所属山地",
+        "value": "衡山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列祝融峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=733"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "衡阳市政府：南岳衡山地理范围",
+        "url": "https://www.hengyang.gov.cn/hyly/hyly/mlhy/tphy/20200111/i59982.html"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1300.2
+  },
+  {
+    "id": "hengshan-north",
+    "name": "恒山",
+    "kind": "peak",
+    "aliases": [
+      "北岳",
+      "北岳恒山",
+      "五岳",
+      "天峰岭",
+      "名山"
+    ],
+    "center": [
+      113.72596,
+      39.67166
+    ],
+    "bounds": [
+      113.58596,
+      39.56166,
+      113.86596,
+      39.78166
+    ],
+    "summary": "北岳恒山位于山西浑源，天峰岭为代表主峰。可观察山脊与北侧盆地之间的地形差异；这里不是湖南的南岳衡山。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "天峰岭"
+      },
+      {
+        "label": "所在地区",
+        "value": "山西大同浑源"
+      },
+      {
+        "label": "所属山地",
+        "value": "恒山山脉"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列天峰岭高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=734"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      }
+    ],
+    "priority": 2,
+    "elevation": 2016.1
+  },
+  {
+    "id": "songshan",
+    "name": "嵩山",
+    "kind": "peak",
+    "aliases": [
+      "中岳",
+      "中岳嵩山",
+      "峻极峰",
+      "太室山",
+      "少室山",
+      "五岳",
+      "太室山峻极峰",
+      "名山"
+    ],
+    "center": [
+      113.04073,
+      34.51104
+    ],
+    "bounds": [
+      112.90073,
+      34.40104,
+      113.18073,
+      34.62104
+    ],
+    "summary": "中岳嵩山的主体由太室山和少室山组成。本条目标记太室山的峻极峰，其海拔不代表整个嵩山的最高点。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "太室山峻极峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "河南郑州登封"
+      },
+      {
+        "label": "所属山地",
+        "value": "嵩山太室山"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列太室山峻极峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=735"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "登封市政府：嵩山主体为太室山与少室山",
+        "url": "https://public.dengfeng.gov.cn/D1101X/5921267.jhtml"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1491.7
+  },
+  {
+    "id": "huangshan",
+    "name": "黄山",
+    "kind": "peak",
+    "aliases": [
+      "黟山",
+      "黄山莲花峰",
+      "莲花峰",
+      "名山"
+    ],
+    "center": [
+      118.16598,
+      30.12745
+    ],
+    "bounds": [
+      118.02598,
+      30.01745,
+      118.30598,
+      30.23745
+    ],
+    "summary": "黄山位于皖南，以花岗岩山峰地貌著称。莲花峰是最高峰；放大后可观察峰群与周边河谷的空间关系。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "莲花峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "安徽黄山"
+      },
+      {
+        "label": "所属山地",
+        "value": "黄山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列莲花峰高程；独立于地形夸张倍率。"
+      },
+      {
+        "label": "地形精度",
+        "value": "陡峰的DEM采样与独立公告海拔存在差异，标签为公开近似位置；三维模型不呈现测绘级峰顶形态。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=416"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "联合国教科文组织：黄山",
+        "url": "https://whc.unesco.org/en/list/547/"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1864.8
+  },
+  {
+    "id": "wudangshan",
+    "name": "武当山",
+    "kind": "peak",
+    "aliases": [
+      "太和山",
+      "天柱峰",
+      "武当金顶",
+      "天柱峰（金殿附近）",
+      "名山"
+    ],
+    "center": [
+      111.0043,
+      32.40116
+    ],
+    "bounds": [
+      110.8643,
+      32.29116,
+      111.1443,
+      32.51116
+    ],
+    "summary": "武当山的主峰为天柱峰，金殿位于峰顶。山间宫观顺应山势分布，本条目用于观察主峰及周围山地。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "天柱峰（金殿附近）"
+      },
+      {
+        "label": "所在地区",
+        "value": "湖北十堰丹江口"
+      },
+      {
+        "label": "所属山地",
+        "value": "武当山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列天柱峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "武当山金殿：公开近似位置",
+        "url": "https://zh.wikipedia.org/wiki/武当山金殿"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "湖北省委外办：武当山",
+        "url": "https://www.fohb.gov.cn/info/2022-08/20220810161200_201.html"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1612.1
+  },
+  {
+    "id": "emeishan",
+    "name": "峨眉山",
+    "kind": "peak",
+    "aliases": [
+      "峨嵋山",
+      "金顶",
+      "四大佛教名山",
+      "万佛顶",
+      "名山"
+    ],
+    "center": [
+      103.33187,
+      29.51035
+    ],
+    "bounds": [
+      103.19187,
+      29.40035,
+      103.47187,
+      29.62035
+    ],
+    "summary": "峨眉山位于四川盆地西南缘，是四大佛教名山之一。本条目定位最高峰万佛顶；著名的金顶是另一处峰顶，不能将两者高程混用。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "万佛顶"
+      },
+      {
+        "label": "所在地区",
+        "value": "四川乐山峨眉山"
+      },
+      {
+        "label": "所属山地",
+        "value": "峨眉山大峨山"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "万佛顶，来源为所列报道；与金顶不同。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=238"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "央广网：最高峰万佛顶海拔3099米",
+        "url": "https://sc.cnr.cn/scpd/rdzt/zz/zz4/20250702/t20250702_527240157.shtml"
+      },
+      {
+        "title": "中国风景名胜区协会：四大佛教名山",
+        "url": "https://www.china-npa.org/info/2205.jspx"
+      }
+    ],
+    "priority": 2,
+    "elevation": 3099
+  },
+  {
+    "id": "wutaishan",
+    "name": "五台山",
+    "kind": "peak",
+    "aliases": [
+      "叶斗峰",
+      "五台山北台",
+      "四大佛教名山",
+      "北台叶斗峰",
+      "名山"
+    ],
+    "center": [
+      113.56713,
+      39.07985
+    ],
+    "bounds": [
+      113.42713,
+      38.96985,
+      113.70713,
+      39.18985
+    ],
+    "summary": "五台山由东、西、南、北、中五座主要台顶构成。本条目定位北台叶斗峰，可观察高山台地与切割山谷。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "北台叶斗峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "山西忻州"
+      },
+      {
+        "label": "所属山地",
+        "value": "五台山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列北台叶斗峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=38"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "中国风景名胜区协会：四大佛教名山",
+        "url": "https://www.china-npa.org/info/2205.jspx"
+      }
+    ],
+    "priority": 2,
+    "elevation": 3061.1
+  },
+  {
+    "id": "jiuhuashan",
+    "name": "九华山",
+    "kind": "peak",
+    "aliases": [
+      "四大佛教名山",
+      "十王峰",
+      "名山"
+    ],
+    "center": [
+      117.818,
+      30.46362
+    ],
+    "bounds": [
+      117.678,
+      30.35362,
+      117.958,
+      30.57362
+    ],
+    "summary": "九华山位于安徽青阳，是四大佛教名山之一。十王峰是其最高峰，向北可观察皖南山地向长江沿岸低地的过渡。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "十王峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "安徽池州青阳"
+      },
+      {
+        "label": "所属山地",
+        "value": "九华山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列十王峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=854"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "中国风景名胜区协会：四大佛教名山",
+        "url": "https://www.china-npa.org/info/2205.jspx"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1344.4
+  },
+  {
+    "id": "putuoshan",
+    "name": "普陀山",
+    "kind": "peak",
+    "aliases": [
+      "白华顶",
+      "菩萨顶",
+      "四大佛教名山",
+      "佛顶山",
+      "名山"
+    ],
+    "center": [
+      122.38732,
+      30.01106
+    ],
+    "bounds": [
+      122.24732,
+      29.90106,
+      122.52732,
+      30.12106
+    ],
+    "summary": "普陀山位于舟山群岛，是海岛型名山。本条目定位佛顶山；海岸形状受底图比例尺限制，不用于海岛导航。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "佛顶山"
+      },
+      {
+        "label": "所在地区",
+        "value": "浙江舟山"
+      },
+      {
+        "label": "所属山地",
+        "value": "舟山群岛普陀山岛"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列佛顶山高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=855"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "中国风景名胜区协会：四大佛教名山",
+        "url": "https://www.china-npa.org/info/2205.jspx"
+      }
+    ],
+    "priority": 2,
+    "elevation": 286.3
+  },
+  {
+    "id": "lushan",
+    "name": "庐山",
+    "kind": "peak",
+    "aliases": [
+      "匡山",
+      "匡庐",
+      "大汉阳峰",
+      "汉阳峰",
+      "名山"
+    ],
+    "center": [
+      115.9565,
+      29.50095
+    ],
+    "bounds": [
+      115.8165,
+      29.39095,
+      116.0965,
+      29.61095
+    ],
+    "summary": "庐山位于江西北部，东侧邻近鄱阳湖。本条目定位汉阳峰，可对照观察山地与湖滨低地的高差。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "汉阳峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "江西九江"
+      },
+      {
+        "label": "所属山地",
+        "value": "庐山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列汉阳峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=486"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1473.4
+  },
+  {
+    "id": "qingchengshan",
+    "name": "青城山",
+    "kind": "peak",
+    "aliases": [
+      "老君阁",
+      "青城前山",
+      "前山老君阁附近",
+      "名山"
+    ],
+    "center": [
+      103.55896,
+      30.91073
+    ],
+    "bounds": [
+      103.41896,
+      30.80073,
+      103.69896,
+      31.02073
+    ],
+    "summary": "青城山位于成都平原西缘。本条目定位前山老君阁附近，所列高程对应公告中的老君阁，不代表前后山所有山峰的最高点。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "前山老君阁附近"
+      },
+      {
+        "label": "所在地区",
+        "value": "四川成都都江堰"
+      },
+      {
+        "label": "所属山地",
+        "value": "青城山前山"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列前山老君阁附近高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=237"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1260
+  },
+  {
+    "id": "sanqingshan",
+    "name": "三清山",
+    "kind": "peak",
+    "aliases": [
+      "少华山",
+      "玉京峰",
+      "名山"
+    ],
+    "center": [
+      118.05782,
+      28.90915
+    ],
+    "bounds": [
+      117.91782,
+      28.79915,
+      118.19782,
+      29.01915
+    ],
+    "summary": "三清山位于江西东北部，以花岗岩峰林地貌著称。本条目定位玉京峰，山峰间深切谷地形成显著的地形起伏。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "玉京峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "江西上饶"
+      },
+      {
+        "label": "所属山地",
+        "value": "怀玉山地三清山"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列玉京峰高程；独立于地形夸张倍率。"
+      },
+      {
+        "label": "地形精度",
+        "value": "陡峰的DEM采样与独立公告海拔存在差异，标签为公开近似位置；三维模型不呈现测绘级峰顶形态。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=372"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "UNEP-WCMC：三清山世界遗产地理资料",
+        "url": "https://world-heritage-datasheets.unep-wcmc.org/datasheet/output/site/mount-sanqingshan-national-park/"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1819.9
+  },
+  {
+    "id": "laoshan",
+    "name": "崂山",
+    "kind": "peak",
+    "aliases": [
+      "崂顶",
+      "巨峰",
+      "名山"
+    ],
+    "center": [
+      120.62617,
+      36.17529
+    ],
+    "bounds": [
+      120.48617,
+      36.06529,
+      120.76617,
+      36.28529
+    ],
+    "summary": "崂山位于山东半岛南岸，巨峰为最高峰。这里可同时观察滨海山地、低地与海洋之间的地形关系。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "巨峰"
+      },
+      {
+        "label": "所在地区",
+        "value": "山东青岛"
+      },
+      {
+        "label": "所属山地",
+        "value": "崂山山地"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      },
+      {
+        "label": "高程口径",
+        "value": "2007年国家测绘局、建设部公告所列巨峰高程；独立于地形夸张倍率。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=983"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      },
+      {
+        "title": "青岛崂山风景区：概况",
+        "url": "https://www.qdlaoshan.cn/Index-laoshan.html"
+      }
+    ],
+    "priority": 2,
+    "elevation": 1132.7
+  },
+  {
+    "id": "yandangshan",
+    "name": "雁荡山",
+    "kind": "peak",
+    "aliases": [
+      "北雁荡山",
+      "百岗尖",
+      "百岗尖峰区",
+      "名山"
+    ],
+    "center": [
+      121.05029,
+      28.36969
+    ],
+    "bounds": [
+      120.91029,
+      28.25969,
+      121.19029,
+      28.47969
+    ],
+    "summary": "雁荡山位于浙江东南部，本条目定位北雁荡山百岗尖峰区。来源坐标未区分百岗尖的各个峰尖，因此不将西峰公告高程直接绑定到该定位点。",
+    "facts": [
+      {
+        "label": "代表峰 / 定位点",
+        "value": "百岗尖峰区"
+      },
+      {
+        "label": "所在地区",
+        "value": "浙江温州乐清"
+      },
+      {
+        "label": "所属山地",
+        "value": "北雁荡山"
+      },
+      {
+        "label": "定位说明",
+        "value": "标记代表峰附近的公开近似位置，不代表整座山体范围。坐标未取得统一测绘精度证明，不用于实地导航。"
+      }
+    ],
+    "sources": [
+      {
+        "title": "山峰数据库：公开近似峰位（非测绘控制点）",
+        "url": "https://www.peakwiki.org/peak.php?pid=796"
+      },
+      {
+        "title": "国家测绘局、建设部2007年第1号公告（福建建设监理网转载）",
+        "url": "https://www.fjjsjl.org.cn/article/view/1004"
+      }
+    ],
+    "priority": 2
+  }
+]

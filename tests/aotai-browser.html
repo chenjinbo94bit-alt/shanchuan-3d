@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><title>鳌太线播放与缩放回归</title>
+<style>body{font:14px sans-serif;margin:10px}button{padding:8px}pre{white-space:pre-wrap;line-height:1.5}iframe{border:none;width:min(1280px,100%);aspect-ratio:16/9;display:block}</style>
+<button id="run" disabled>检查一次完整飞越</button>
+<pre id="result" role="status">等待加载</pre><iframe title="穿越成品" src="/aotai.html#flight"></iframe>
+<script type="module">
+// 通过成品的可见控件做回归，不依赖任何生产调试接口。合成事件只覆盖监听器，不能说明真实触控硬件表现。
+const frame=document.querySelector('iframe'),out=document.querySelector('#result'),run=document.querySelector('#run');
+const started=performance.now();
+frame.addEventListener('load',async()=>{
+ const win=frame.contentWindow,d=win.document,$=id=>d.getElementById(id);
+ const wait=()=>new Promise(resolve=>win.requestAnimationFrame(resolve));
+ const matches=q=>d.querySelector(q);
+ for(let i=0;i<1200&&$('hud')?.hidden;i++)await wait();
+ await wait();await wait();
+ if(!$('hud')||$('hud').hidden||d.body.classList.contains('flat')){out.textContent='FAIL 三维场景未就绪';return;}
+ out.textContent='已加载 '+frame.clientWidth+' × '+frame.clientHeight+'，首次绘制约 '+Math.round(performance.now()-started)+' ms';
+ run.disabled=false;
+ run.onclick=async()=>{
+  const chaptersBar=matches('#chapters');
+  if(Number($('seek').value)>0){
+   chaptersBar.firstElementChild.click();
+   const settle=performance.now();while(performance.now()-settle<900)await wait();
+  }
+  const checks=[],ok=(yes,msg)=>checks.push((yes?'PASS ':'FAIL ')+msg);
+  run.disabled=true;
+  const canvas=$('flight');
+  const wheel=(target)=>{const e=new win.WheelEvent('wheel',{cancelable:true,bubbles:true,ctrlKey:true,deltaY:-20});target.dispatchEvent(e);return e.defaultPrevented;};
+  const gesture=(type,scale)=>{
+   const e=new win.Event(type,{cancelable:true,bubbles:true});Object.defineProperty(e,'scale',{value:scale});
+   canvas.dispatchEvent(e);return e.defaultPrevented;
+  };
+  const mode=name=>matches('[data-mode="'+name+'"]');
+  const selected=name=>mode(name).getAttribute('aria-pressed')==='true';
+  ok(wheel(canvas)&&selected('orbit'),'画布上的 Ctrl+滚轮交给三维相机且取消浏览器缩放');
+  mode('follow').click();
+  ok(wheel(matches('.pin span'))&&selected('orbit'),'山体标注上的 Ctrl+滚轮同样被接管');
+  ok(!wheel($('about')),'说明控件不阻断辅助缩放');
+  mode('follow').click();
+  const first=gesture('gesturestart',1);
+  const duplicate=wheel(canvas)&&selected('follow');
+  const applied=gesture('gesturechange',1.3)&&selected('orbit');
+  const end=gesture('gestureend',1.3);
+  ok(first&&duplicate&&applied&&end,'WebKit 手势取消默认缩放并抑制重复滚轮');
+  const before=$('height').textContent;
+  $('relief').click();await wait();await wait();
+  ok($('gain').textContent==='1×'&&before===$('height').textContent,'1 倍真实比例保留海拔读数');
+  $('relief').click();
+  mode('follow').click();
+  for(let i=0;i<6&&$('speed').textContent!=='4×';i++)$('speed').click();
+  await wait();
+  const times=[],chapters=new Set();
+  let prev=0,missing=0,lastT=0,rewind=0,hiddenSecs=[];
+  $('play').click();
+  const start=performance.now();
+  out.textContent='正在检查完整播放';
+  while(performance.now()-start<70000){
+   const now=await wait();
+   const t=Number($('seek').value);
+   if(t>lastT&&prev){
+    times.push(now-prev);
+    if($('cursor').hidden){missing++;hiddenSecs.push(t/1000);}
+   }
+   if(t<lastT)rewind++;
+   prev=now;lastT=t;
+   chapters.add($('number').textContent);
+   if(t>=96000)break;
+  }
+  const elapsed=performance.now()-start;
+  const sorted=times.slice().sort((a,b)=>a-b);
+  const at=q=>Number(sorted[Math.floor((sorted.length-1)*q)]?.toFixed(1));
+  ok(lastT===96000&&$('play').getAttribute('aria-label')==='重新播放'&&!rewind,'播放单调推进并停在终点');
+  ok(chapters.size===5,'五个章节均可见');
+  ok(missing===0,'跟随全程焦点可见，隐藏 '+missing+' 帧');
+  const report={end:$('play').getAttribute('aria-label'),lastT,rewind,hiddenFirst:hiddenSecs[0],hiddenLast:hiddenSecs.at(-1),width:frame.clientWidth,height:frame.clientHeight,devicePixelRatio:win.devicePixelRatio,elapsedMs:Math.round(elapsed),frames:times.length,updatesPerSecond:+(times.length*1000/elapsed).toFixed(1),medianMs:at(.5),p95Ms:at(.95),maxMs:at(1),over100ms:times.filter(x=>x>=100).length};
+  $('play').click();await wait();await wait();$('play').click();
+  ok(Number($('seek').value)<3000,'终点可从起点重播 '+$('seek').value);
+  $('play').click();await wait();$('about').click();await wait();const paused=$('seek').value;await wait();await wait();
+  ok($('info').open&&paused===$('seek').value&&$('play').getAttribute('aria-label')==='播放飞越','说明弹窗会暂停飞越');
+  $('close').click();
+  for(const b of matches('#chapters').children){b.click();await wait();await wait();}
+  ok($('height').textContent==='3,753','五个章节逐次跳转后读到模型终点高程');
+  out.textContent=checks.join('\n')+'\n'+JSON.stringify(report);
+  run.disabled=false;
+ };
+});
+</script></html>

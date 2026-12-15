@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+*.local
+*.log
+.venv/
+.cache/
+__pycache__/
+*.py[cod]
+
+# 只提交高程清单、来源和处理程序，原始与派生数据留在本机。
+/public/terrain/*/
+/public/data/rivers.geojson
+/public/data/aotai.bin
+/public/data/profile.json
+/src/aotai/stream-data.json
+
+# dev 和 build 会从 docs/ 复制这些说明。
+/public/data-sources.md
+/public/river-data.md
+/public/catalog-sources.md
+/public/terrain-presentation.md

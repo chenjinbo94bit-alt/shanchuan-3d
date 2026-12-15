@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><title>地图缩放事件回归</title>
+<style>iframe{width:100%;height:600px;border:1px solid #aaa}pre{white-space:pre-wrap}</style>
+<button id="run">运行缩放事件检查</button><pre id="result">等待地图加载</pre><iframe src="/"></iframe>
+<script type="module">
+const frame=document.querySelector('iframe'),result=document.querySelector('#result');
+const wait=()=>new Promise(r=>setTimeout(r,100));
+document.querySelector('#run').onclick=async()=>{
+ const w=frame.contentWindow,d=w.document;let tries=0;
+ while(!d.querySelector('.map-label')&&tries++<200)await wait();
+ const canvas=d.querySelector('canvas'),label=d.querySelector('.map-label'),panel=d.querySelector('#explore-panel');
+ if(!canvas||!label){result.textContent='FAIL 地图未就绪';return;}
+ const lines=[];
+ function wheel(target){const e=new w.WheelEvent('wheel',{bubbles:true,cancelable:true,ctrlKey:true,deltaY:-1,clientX:400,clientY:280});target.dispatchEvent(e);return e.defaultPrevented;}
+ let count=0;const observed=()=>count++;canvas.addEventListener('wheel',observed);
+ const a=wheel(canvas);lines.push(`${a?'PASS':'FAIL'} 画布捏合取消浏览器默认缩放`);
+ count=0;const b=wheel(label);lines.push(`${b&&count===1?'PASS':'FAIL'} 标签捏合取消默认缩放且只交给相机一次（${count}）`);
+ const c=wheel(panel);lines.push(`${!c?'PASS':'FAIL'} 控件区域保留默认行为`);
+ const g=new w.Event('gesturestart',{bubbles:true,cancelable:true});canvas.dispatchEvent(g);lines.push(`${g.defaultPrevented?'PASS':'FAIL'} 地图 Safari 手势取消页面缩放`);
+ count=0;const change=new w.Event('gesturechange',{bubbles:true,cancelable:true});Object.defineProperty(change,'scale',{value:1.2});canvas.dispatchEvent(change);
+ lines.push(`${change.defaultPrevented&&count===1?'PASS':'FAIL'} Safari 比例变化驱动地图一次（${count}）`);
+ count=0;wheel(canvas);lines.push(`${count===0?'PASS':'FAIL'} 原生手势期间抑制重复 ctrl+wheel`);
+ const end=new w.Event('gestureend',{bubbles:true,cancelable:true});canvas.dispatchEvent(end);
+ canvas.removeEventListener('wheel',observed);
+ // 选在画面左上方才能暴露倾斜镜头的焦点漂移。用页面展示的经纬度和倍率验证用户看到的结果。
+ const draw=()=>new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+ const state=()=>[d.querySelector('#coordinates').textContent,d.querySelector('#current-exaggeration').textContent].join(' / ');
+ const offCenter=deltaY=>canvas.dispatchEvent(new w.WheelEvent('wheel',{bubbles:true,cancelable:true,deltaY,clientX:canvas.clientWidth*.33,clientY:canvas.clientHeight*.31}));
+ await draw();const before=state();
+ offCenter(-1050);await draw();const zoomed=state();
+ offCenter(1050);await draw();const after=state();
+ lines.push(`${before!==zoomed&&before===after?'PASS':'FAIL'} 倾斜地图偏心往返缩放保持焦点和倍率（${before} → ${zoomed} → ${after}）`);
+ const click=new w.MouseEvent('click',{bubbles:true,cancelable:true});label.dispatchEvent(click);
+ lines.push(`${d.querySelector('#detail:not([hidden])')?'PASS':'FAIL'} 标签点击仍能打开详情`);
+ result.textContent=lines.join('\n');
+};
+frame.onload=()=>{result.textContent='地图已加载，可运行检查';};
+</script></html>

@@ -1,0 +1,40 @@
+{
+  "name": "shanchuan-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "中国山川 · Three.js 交互式 3D 地形图与鳌太线虚拟穿越",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chenjinbo94bit-alt/shanchuan-3d.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chenjinbo94bit-alt/shanchuan-3d/issues"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "predev": "node scripts/check-data.mjs",
+    "dev": "node scripts/sync-docs.mjs && vite --host 127.0.0.1",
+    "prebuild": "node scripts/check-data.mjs",
+    "build": "node scripts/sync-docs.mjs && tsc --noEmit && vite build && node scripts/build-aotai.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "prepare:aotai": "node scripts/prepare-aotai.mjs",
+    "precheck": "node scripts/check-data.mjs",
+    "check": "tsc --noEmit",
+    "pretest": "node scripts/check-data.mjs",
+    "test": "node --experimental-strip-types --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.8"
+  }
+}

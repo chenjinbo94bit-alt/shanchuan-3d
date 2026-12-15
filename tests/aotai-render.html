@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><base href="/"><title>鳌太线渲染资源复查</title>
+<style>body{margin:10px;background:#091c24;color:#ebf3ed}pre{font-size:13px;white-space:pre-wrap}canvas{width:min(96vw,1152px);aspect-ratio:16/9;display:block}</style>
+<button id="run" disabled>连续缩放与旋转三轮</button>
+<pre role="status">正在准备真实地形</pre><canvas aria-label="渲染器测试画布"></canvas>
+<script type="module">
+import {loadRelief} from '/src/aotai/relief.ts';
+import {Journey,angle} from '/src/aotai/journey.ts';
+import {FlightScene} from '/src/aotai/scene.ts';
+const button=document.querySelector('button'),result=document.querySelector('pre'),canvas=document.querySelector('canvas');
+const data=await loadRelief(()=>{}),journey=new Journey(data);
+const scene=new FlightScene(canvas,data,journey),r=scene.renderer;
+const resize=()=>scene.resize(canvas.clientWidth,canvas.clientHeight);
+resize();
+scene.draw(journey.follow(0,1.6,16/9),1.6);
+result.textContent='已准备';
+button.disabled=false;
+const next=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+button.onclick=async()=>{
+ button.disabled=true;
+ const frames=360,measures=[];
+ // 三次走完全一致的相机序列。第一轮允许可见分块首次上传，第二和第三轮应复用所有几何与纹理。
+ for(let cycle=0;cycle<3;cycle++){
+  let maxDraws=0,maxTriangles=0;
+  const start=performance.now();
+  result.textContent='运行第 '+(cycle+1)+' 轮';
+  for(let i=0;i<frames;i++){
+   const t=i/(frames-1),gain=1.6;
+   const shot=journey.follow(t,gain,16/9);
+   shot.range=1+27*(1-Math.cos(t*Math.PI*8))*.5;
+   shot.yaw=angle*i*2;
+   shot.pitch=angle*(36+21*Math.cos(t*4*Math.PI));
+   await next();
+   scene.draw(shot,gain);
+   maxDraws=Math.max(r.info.render.calls,maxDraws);
+   maxTriangles=Math.max(r.info.render.triangles,maxTriangles);
+  }
+  measures.push({cycle:cycle+1,frames,elapsedMs:Math.round(performance.now()-start),...r.info.memory,programs:r.info.programs.length,maxDraws,maxTriangles});
+ }
+ const stable=['geometries','textures','programs'].every(key=>measures[1][key]===measures[2][key]);
+ result.textContent=(stable?'PASS':'FAIL')+' 重复旋转缩放后资源数量 '+(stable?'保持稳定':'发生变化')+'\n'+JSON.stringify({canvas:[canvas.width,canvas.height],measures},null,2);
+ button.disabled=false;
+};
+</script></html>

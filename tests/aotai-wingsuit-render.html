@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/"><link rel="icon" href="data:,"><title>翼装飞行渲染回归</title>
+<style>body{background:#112631;color:#fff}pre{white-space:pre-wrap}canvas{width:min(96vw,1050px);aspect-ratio:16/9;display:block}button{padding:9px 14px}</style>
+<style>@media (orientation:portrait){body{margin:0}canvas{width:100vw;height:100dvh;aspect-ratio:auto}}</style>
+<button disabled>连续检查五处云端与山脊起降</button>
+<pre role="status">读取高程与材质</pre><canvas aria-label="翼装渲染回归画布"></canvas>
+<script type="module">
+import {loadRelief} from '/src/aotai/relief.ts';
+import {Journey} from '/src/aotai/journey.ts';
+import {Walker,Clearing,places} from '/src/aotai/walk.ts';
+import {Wingsuit} from '/src/aotai/wingsuit.ts';
+import {loadMaterials} from '/src/aotai/meadow.ts';
+import {FlightScene} from '/src/aotai/scene.ts';
+import {skies} from '/src/aotai/weather.ts';
+const out=document.querySelector('pre'),button=document.querySelector('button'),c=document.querySelector('canvas');
+const [field,mats]=await Promise.all([loadRelief(()=>{}),loadMaterials()]);
+const journey=new Journey(field),scene=new FlightScene(c,field,journey,mats);
+const r=scene.renderer,next=()=>new Promise(requestAnimationFrame);
+const memory=()=>[r.info.memory.geometries,r.info.memory.textures,r.info.programs.length].join('/');
+const path=i=>new Clearing(i,journey,field);
+scene.resize(c.clientWidth,c.clientHeight);
+scene.drawWalk(new Walker(path(0)),false,0);
+button.disabled=false;
+out.textContent='绘制像素 '+c.width+' × '+c.height+'，设备像素比 '+devicePixelRatio;
+button.onclick=async()=>{
+ button.disabled=true;
+ const history=[];
+ try{
+  // 复用正式相机、材质和显示网格。以相同的固定时间步经过整条轨迹，只抽帧绘制；
+  // 帧间隔包含浏览器调度和近景切换，不能将这一结果当成游戏实时帧率。
+  for(let cycle=0;cycle<3;cycle++){
+   let frames=0,draws=0,triangles=0;
+   const cost=[];
+   for(const i of places.keys())for(const mode of ['ridge','cloud'])for(const boost of [false,true]){
+    // 常速与加速都要轮到雨雪和雾，五种天气依次覆盖每一轮，确保销毁时也检查降水材质。
+    scene.weather.choose(Object.keys(skies)[(i+cycle+Number(boost))%5],true);
+    // 先锁定晨昏和午夜走完起落，再放开时间走过昼夜交界，覆盖云雾与近地补光的叠加。
+    scene.weather.day.seek([6.1,17.9,0,12,23][(i+2*cycle+Number(boost))%5]);
+    if(cycle===2&&mode==='cloud'&&!boost)scene.weather.day.setFlow(true);
+    const f=new Wingsuit(path(i),mode);
+    const view={flight:f,site:new Clearing(i,journey,field,f.start),look:0,tilt:0,settle:1,chase:1};
+    scene.drawWings(view,false,0);
+    await next();
+    f.jump();
+    let last=await next();
+    while(f.airborne&&f.elapsed<240){
+     const ticks=mode==='cloud'&&f.clearance>120?20:5;
+     for(let j=0;j<ticks&&f.airborne;j++){f.tick(.1,0,0,boost);scene.weather.tick(.1);}
+     view.chase=Math.min(1,Math.max(0,(Math.abs(f.elapsed-12)-2)*.25));
+     if(((f.open&&f.clearance<14)||!f.airborne)&&!view.site.landing){
+      const {x,z}=f.position;
+      view.site=new Clearing(i,journey,field,{x,z,heading:f.heading,landing:true});
+     }
+     scene.drawWings(view,false,f.elapsed);frames++;
+     draws=Math.max(draws,r.info.render.calls);
+     triangles=Math.max(triangles,r.info.render.triangles);
+     const now=await next();
+     cost.push(now-last);last=now;
+    }
+    if(f.phase!=='landed'||!view.site.landing)throw Error(mode+' '+places[i].name+(boost?' 加速':' 常速')+'落点异常');
+    scene.drawWalk(new Walker(path(i)),false,0);await next();
+   }
+   scene.drawWalk(new Walker(path(0)),false,0);await next();
+   history.push(memory());
+   cost.sort((a,b)=>a-b);
+   const ms=p=>cost[Math.floor(cost.length*p)].toFixed(1);
+   out.textContent+='\n第 '+(cycle+1)+' 轮 '+frames+' 帧，间隔中位与 P95 为 '+ms(.5)+' / '+ms(.95)+' ms，最多 '+draws+' 次绘制、'+triangles+' 个三角形，几何/纹理/程序 '+memory();
+  }
+  if(history[2]!==history[1])throw Error('第二、三轮资源数量不一致');
+  out.textContent+='\nPASS';
+ }catch(e){out.textContent+='\nFAIL '+e;}
+ finally{scene.dispose();out.textContent+='，销毁后 '+memory();}
+};
+</script></html>
