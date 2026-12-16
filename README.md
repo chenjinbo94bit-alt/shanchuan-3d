@@ -1,8 +1,8 @@
 # 中国山川 · Shanchuan 3D
 
-用 Three.js 在浏览器里探索真实高程。可以从全国地势飞近珠峰，沿长江穿过三峡，也可以走进秦岭，背包徒步或展开翼装。
+**在线体验**　[**3D 地图**](https://chenjinbo94bit-alt.github.io/shanchuan-3d/)　·　[**鳌太线徒步**](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html)　·　[**翼装飞行**](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html#wingsuit)
 
-**[在线探索 3D 地图](https://chenjinbo94bit-alt.github.io/shanchuan-3d/)**　·　**[鳌太线徒步](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html)**　·　**[翼装飞行](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html#wingsuit)**
+用 Three.js 在浏览器里探索真实高程。可以从全国地势飞近珠峰，沿长江穿过三峡，也可以走进秦岭，背包徒步或展开翼装。
 
 无需下载或登录。建议使用开启硬件加速的桌面浏览器。在线版保留真实高程、珠峰近景与三峡河道。部分河段采用全国尺度概略线形，秦岭溪流依据高程模拟。详见[在线版数据说明](docs/pages-data.md)。
 
