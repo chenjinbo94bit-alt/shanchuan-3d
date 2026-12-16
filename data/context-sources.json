@@ -1,0 +1,47 @@
+[
+  {
+    "layer": "land",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_land.geojson",
+    "sha256": "1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416",
+    "features": 10,
+    "bytes": 1884646,
+    "license": "Public domain",
+    "accessed": "2026-11-26"
+  },
+  {
+    "layer": "ocean",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_ocean.geojson",
+    "sha256": "f9696a1337c746a0f6c8c13bc60d0f230d2ef8d105198d5657726c8f8e763fc2",
+    "features": 46,
+    "bytes": 1899321,
+    "license": "Public domain",
+    "accessed": "2026-11-26"
+  },
+  {
+    "layer": "provinces",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_1_states_provinces_lines.geojson",
+    "sha256": "1a1f30ccaaf4cc9c4bde34266f0b8cbb955d3a4cf254b756912255f2ec7c75b6",
+    "features": 150,
+    "bytes": 515949,
+    "license": "Public domain",
+    "accessed": "2026-11-26"
+  },
+  {
+    "layer": "outline",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_admin_0_countries_chn.geojson",
+    "sha256": "a13bf5f310fde87bc0a5f994f8ce9bd706cc198d8ee37d221e61c2546b945372",
+    "features": 1,
+    "bytes": 332303,
+    "license": "Public domain",
+    "accessed": "2026-11-26"
+  },
+  {
+    "layer": "lakes",
+    "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_lakes.geojson",
+    "sha256": "2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9",
+    "features": 290,
+    "bytes": 494445,
+    "license": "Public domain",
+    "accessed": "2026-11-26"
+  }
+]

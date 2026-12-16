@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#081c24"><meta name="description" content="从青藏高原到东部平原，探索真实高程构建的中国三维山川地形。">
+ <title>中国山川 · 交互式 3D 地形图</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%232e5345'/%3E%3Cpath d='M7 34 20 13 28 27 34 19 43 34Z' fill='none' stroke='%23f0f2e7' stroke-width='2'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DTCnFa_v.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.module-BCtNVFZH.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-Cfwttu_G.css">
+</head>
+<body>
+ <main id="map" role="region" aria-label="中国三维地形地图"></main>
+ <div class="edge-shade" aria-hidden="true"></div>
+ <header class="header">
+  <button class="brand" aria-label="中国山川首页">
+   <svg class="brand-mark" viewBox="0 0 64 53" aria-hidden="true"><circle cx="44" cy="12" r="6" fill="currentColor" stroke="none"/>
+    <path d="M2 37 17 18l5 5L31 7l15 24 6-7 10 13M6 41l13-15 4 4 8-15 16 23 5-7 6 10M12 44l8-10 4 3 7-14 14 20M21 45l10-14 8 14M30 45l2-5 3 5"/>
+    <path d="M3 48q29-3 57 0" opacity=".7"/>
+   </svg>
+   <span><h1>中国山川</h1><small>CHINA TERRAIN ATLAS</small></span>
+  </button>
+  <div class="search-wrap">
+   <div class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="搜索山脉、山峰、河流或地貌" aria-label="搜索山脉、山峰、河流或地貌" autocomplete="off" aria-expanded="false" aria-controls="search-results"><kbd>/</kbd></div>
+   <div id="search-results" class="search-results panel" hidden></div>
+  </div>
+  <div class="header-actions">
+   <button id="fly-open" aria-expanded="false" aria-controls="flight-menu" title="珠峰、长江与自由飞行"><svg viewBox="0 0 24 24"><path d="M3 11 21 3 14 21l-3-7-8-3ZM11 14 21 3"/></svg><span>飞越</span></button>
+   <button id="lesson-toggle" aria-label="地势剖面" aria-pressed="false" aria-controls="teaching-panel"><svg viewBox="0 0 24 24"><path d="M3 3v17h18M5 14l4-8 5 9 3-5 4 6"/><path d="M9 10v7m4-1v1"/></svg><span><span class="long-title">地势</span>剖面</span></button>
+   <button id="panel-toggle" aria-expanded="false" aria-controls="explore-panel"><svg viewBox="0 0 24 24"><path d="M2 8 12 3 22 8 12 13Z M2 12l10 5 10-5M2 16l10 5 10-5"/></svg><span>图层</span></button>
+   <button id="sources-open" title="数据来源与说明" aria-label="数据来源与说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m-1-6h1M11 17h2"/><circle cx="12" cy="7.4" r=".65" fill="currentColor"/></svg><span>数据来源</span></button>
+  </div>
+ </header>
+ <aside class="panel" id="flight-menu" hidden aria-label="飞越山河">
+  <div class="panel-heading"><div><span class="eyebrow">FLY OVER CHINA</span><h2>飞越山河</h2></div><button id="fly-close" aria-label="收起飞越菜单">×</button></div>
+  <button data-route="everest"><i>01</i><span>俯冲珠峰<small>从全国视角飞近世界之巅</small></span><b>↗</b></button>
+  <button data-route="yangtze"><i>02</i><span>长江入海<small>从高原源区沿江穿越三峡</small></span><b>↗</b></button>
+  <button data-route="free"><i>03</i><span>自由飞行<small>从当前地图中心出发，键鼠操控</small></span><b>↗</b></button>
+ </aside>
+ <section id="passage" class="panel" hidden aria-label="飞行控制">
+  <div class="passage-top"><strong id="air-title"></strong><span id="air-position"></span><button id="air-auto">暂停</button><button id="air-free">自由接管</button><button id="air-exit">退出 <kbd>Esc</kbd></button></div>
+  <div id="air-timeline"><input id="air-scrub" type="range" min="0" max="1000" value="0" aria-label="飞行进度"><div id="air-marks"></div></div>
+  <div id="air-help">W / S 进退　A / D 转向　Q / E 降升　Shift 加速　拖动环视　滚轮调高</div>
+ </section>
+ <div class="atlas-dock">
+  <nav id="map-modes" aria-label="地图显示方式" class="panel">
+   <button data-mode="elevation" class="active" title="经典地貌 · 高程分层设色" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 16 5-8 3 4 5-9 7 13M3 20h18M12 9l3 2 3-2"/></svg>地貌</button>
+   <button data-mode="natural" title="自然景观 · 植被色与岩壁" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3 3 12h3l-4 6h14l-4-6h3ZM9 18v4m9-12 4 7h-4"/><circle cx="18" cy="5" r="2.5"/></svg>自然</button>
+   <button data-mode="satellite" title="历史卫星影像" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="12" ry="4.2" transform="rotate(-36 12 12)"/><path d="m11 5 2 3-3 2 2 4"/></svg>卫星</button>
+   <button data-mode="science" title="科学探索 · 等高线、坡向和高差" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 3c9-3 8 3 11 7s-1 10-5 11S4 20 3 15 6 4 9 3ZM11 7c4-1 8 6 5 9s-9 2-9-2 1-6 4-7Z"/><circle cx="12" cy="12" r="1.5"/></svg>科考</button>
+  </nav>
+  <button id="atmosphere" class="panel" title="流云与云影" aria-label="流云与云影" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 17H6a4 4 0 0 1 0-8 6 6 0 0 1 11-2 5 5 0 0 1 1 10h-2M7 21h8m-4-4h2"/></svg></button>
+ </div>
+ <aside id="survey" class="panel" hidden>
+  <div class="survey-head"><strong>地形取样</strong><span id="contour-step"></span><button id="survey-reset" hidden>清除</button></div>
+  <div id="probe-position">移动指针读取地形</div>
+  <div id="survey-numbers"><div><b id="probe-height">—</b>海拔 / 米</div><div><b id="probe-slope">—</b>坡度</div><div><b id="probe-aspect">—</b>坡向</div></div>
+  <div id="survey-transect" hidden><svg id="slice" viewBox="0 0 240 48" aria-label="两点间的地表剖面"><path class="slice-base" d="M0 47h240"/><path id="slice-shape"/></svg><div id="slice-measure"></div></div>
+  <small id="survey-help">点击地面设置剖面起点</small><small id="probe-scale"></small>
+ </aside>
+ <svg id="survey-path" aria-hidden="true" hidden><path id="survey-line"/><circle id="survey-start" r="5"/><circle id="survey-end" r="5"/></svg>
+ <div id="photo-source" class="panel" hidden><span id="photo-state"></span><button id="photo-retry" hidden>重试</button></div>
+ <div id="load-state" class="load-state" role="status"><span class="spinner"></span><span id="load-message">正在读取真实地形数据…</span><button id="lod-retry" hidden>重试细节</button></div>
+ <div id="notice" class="notice panel" hidden role="alert"><span id="notice-text"></span><button id="retry">重试</button><button id="notice-close" aria-label="关闭提示">×</button></div>
+ <nav class="camera-tools" aria-label="地图视角控制">
+  <button id="north-view" title="指北" aria-label="指北"><svg id="compass-arrow" viewBox="0 0 62 62">
+   <circle cx="31" cy="31" r="29" stroke-width="1" stroke-opacity=".55"/><circle cx="31" cy="31" r="25" stroke-width="2.4" stroke-dasharray=".9 3.008" stroke-opacity=".45"/>
+   <path d="M10 31h3m36 0h3M31 49v3" stroke-width="1"/>
+   <path d="M31 16 25 34l6-3 6 3Z" fill="#e9a368" stroke="none"/><path d="M31 47 25 34l6-3 6 3Z" fill="#eee9d8" stroke="none"/>
+   <text x="31" y="13" fill="currentColor" stroke="none" text-anchor="middle" font-size="8" font-weight="700">N</text>
+  </svg></button>
+  <div class="view-tools panel">
+   <button id="home" title="回到全国" aria-label="回到全国"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg><span>全国</span></button>
+   <button id="top-view" title="俯视" aria-label="俯视"><svg viewBox="0 0 24 24"><path d="m2 9 10-6 10 6-10 6Z M3 14l9 6 9-6M12 15v5"/></svg><span>俯视</span></button>
+   <button id="tilt-view" title="倾斜视角" aria-label="倾斜视角"><svg viewBox="0 0 24 24"><path d="m2 18 7-13 4 8 4-6 5 11ZM6 11l3-1 3 2"/></svg><span>倾斜</span></button>
+  </div>
+  <div class="zoom-tools panel"><button id="zoom-in" aria-label="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button><button id="zoom-out" aria-label="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+ </nav>
+ <aside id="explore-panel" class="explore-panel panel" hidden aria-label="地图图层与探索">
+  <div class="panel-heading"><div><span class="eyebrow">MAP LAYERS</span><h2>图层与探索</h2></div><span class="count-label">读取目录…</span><button id="panel-close" aria-label="关闭图层">×</button></div>
+  <div class="mountain-shortcuts" role="group" aria-label="名山速览"><button data-search="五岳">五岳</button><button data-search="黄山">黄山</button><button data-search="武当山">武当山</button><button data-search="名山">更多名山</button></div>
+  <div class="section-label">地图图层</div>
+  <div class="layer-list">
+   <label><span><i class="layer-icon range-icon">⌁</i>主要山脉<small>走向示意</small></span><input type="checkbox" data-layer="range" checked><span class="switch"></span></label>
+   <label><span><i class="layer-icon peak-icon">▲</i>名山与山峰</span><input type="checkbox" data-layer="peak" checked><span class="switch"></span></label>
+   <label><span><i class="layer-icon river-icon">≈</i>河流与水系</span><input type="checkbox" data-layer="river" checked><span class="switch"></span></label>
+   <label><span><i class="layer-icon landform-icon">▧</i>地貌标签</span><input type="checkbox" data-layer="landform" checked><span class="switch"></span></label>
+   <label><span><i class="layer-icon boundary-icon">┄</i>省级边界</span><input type="checkbox" data-layer="provinces"><span class="switch"></span></label>
+  </div>
+  <div class="section-label">地形呈现</div>
+  <p class="mode-intro">左上角切换地貌、自然、卫星与科考。科考模式下依次点两处地面，可查看沿线起伏。</p>
+  <div class="exaggeration-heading"><label for="exaggeration">垂直夸张</label><output id="exaggeration-value" for="exaggeration">60×</output></div>
+  <input id="exaggeration" type="range" min="1" max="80" value="60" step="0.1" aria-label="地形垂直夸张倍率">
+  <div class="range-captions"><span>1× 真实比例</span><span>80× 展示</span></div>
+  <button id="auto-scale" class="auto-scale" aria-pressed="true">随缩放调整：开启</button><p class="microcopy">全国增强高差，放大后降至 1×。拖动滑杆改为固定倍率；真实海拔始终不变。</p>
+  <button id="steps-open" class="steps-link"><span class="steps-symbol">▁▃▆</span><span>读懂中国地势三级阶梯<small>西高东低，逐级向海洋倾斜</small></span><span>＋</span></button>
+ </aside>
+
+ <aside id="detail" class="detail panel" hidden aria-label="地理要素详情"></aside>
+ <section id="teaching-panel" class="teaching-panel panel" aria-label="三级阶梯与真实高程剖面" hidden>
+  <div class="teaching-heading"><div><span class="eyebrow">ELEVATION PROFILE</span><strong>三级阶梯</strong></div><div><button id="teaching-info" aria-label="剖面与阶梯来源说明">说明 ⓘ</button><button id="teaching-close" aria-label="关闭阶梯剖面">×</button></div></div>
+  <div class="step-journey" role="group" aria-label="三级阶梯区域定位">
+   <button data-step="1"><b>Ⅰ</b><span>青藏高原<small>高原主体通常在 4,000 米以上</small></span></button>
+   <button data-step="2"><b>Ⅱ</b><span>高原与盆地<small>高原多 1,000–2,000 米，盆地较低</small></span></button>
+   <button data-step="3"><b>Ⅲ</b><span>平原与丘陵<small>整体较低，局部仍有高山</small></span></button>
+  </div>
+  <div class="guide-legend"><span><i class="guide-one"></i>Ⅰ—Ⅱ 过渡山系</span><span><i class="guide-two"></i>Ⅱ—Ⅲ 过渡山系</span><span>山系走向均为示意，非精确界线</span></div>
+  <div id="terrain-profile"></div>
+ </section>
+ <button id="islands" class="island-inset" aria-label="定位南海诸岛"><svg id="island-svg" viewBox="105 -23 21 23" aria-hidden="true"><rect x="105" y="-23" width="21" height="23" fill="#123743"/></svg><span>南海诸岛</span></button>
+ <div class="elevation-legend">
+  <div class="legend-title"><strong id="legend-heading">海拔 <small>m</small></strong><span id="current-exaggeration">垂直夸张 60×</span></div>
+  <div class="peak-image-note">Sentinel-2　2025.01.31　·　模拟侧光</div>
+  <div class="color-ramp"></div><div class="legend-ticks"><span>0</span><span>500</span><span>1,500</span><span>3,000</span><span>6,000+</span></div>
+  <div id="scale-status" class="scale-status" aria-live="off">垂直夸张 60× · 自动</div>
+ </div>
+ <nav class="journeys" aria-label="典型地貌探索">
+  <button id="aotai" aria-label="鳌太线 · 赛博穿越" title="进入秦岭，体验重装徒步、河谷穿越与翼装飞行">
+   <span class="thumbnail"><svg viewBox="0 0 44 36"><path d="M0 28 13 13l5 5L27 7l17 21M0 32l13-13 5 5 9-11 17 19"/><circle cx="12" cy="8" r="3" stroke="none" fill="currentColor"/></svg></span>
+   <span>鳌太线</span><svg class="tour-go" viewBox="0 0 20 20"><path d="m6 4 9 6-9 6z" stroke="none" fill="currentColor"/></svg>
+  </button>
+  <button data-visit="plateau"><span class="thumbnail"></span><span>青藏高原</span></button>
+  <button data-visit="basin"><span class="thumbnail"></span><span>四川盆地</span></button>
+  <button data-visit="gorges"><span class="thumbnail"></span><span>长江三峡</span></button>
+  <button data-visit="plain"><span class="thumbnail"></span><span>华北平原</span></button>
+ </nav>
+ <footer>
+  <span id="coordinates">102°E · 32°N</span>
+  <span class="interaction-hint"><span class="mouse">左键平移　·　右键旋转　·　滚轮缩放</span><span class="touch">单指平移　·　双指旋转或缩放</span></span>
+  <span class="attribution"><span class="peak-image-credit">Contains modified Copernicus Sentinel data 2025</span>USGS / NOAA · Natural Earth ·  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a></span>
+ </footer>
+ <div id="map-tooltip" hidden></div>
+ <dialog id="info-dialog"><button id="dialog-close" class="dialog-close" aria-label="关闭说明">×</button><div id="dialog-content"></div></dialog>
+</body>
+</html>

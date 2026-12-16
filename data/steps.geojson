@@ -1,0 +1,327 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-kunlun",
+        "name": "昆仑山脉",
+        "transition": 1,
+        "schematic": true,
+        "source": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "复用目录中的概略山系走向；非测绘边界"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            76,
+            38.2
+          ],
+          [
+            79,
+            36.5
+          ],
+          [
+            82,
+            35.7
+          ],
+          [
+            86,
+            35.8
+          ],
+          [
+            90,
+            36
+          ],
+          [
+            94,
+            35.8
+          ],
+          [
+            98,
+            35.5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-qilian",
+        "name": "祁连山脉",
+        "transition": 1,
+        "schematic": true,
+        "source": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "复用目录中的概略山系走向；非测绘边界"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            95,
+            39.5
+          ],
+          [
+            96.6,
+            39
+          ],
+          [
+            98,
+            38.7
+          ],
+          [
+            99.5,
+            38.2
+          ],
+          [
+            101,
+            37.6
+          ],
+          [
+            103,
+            36.7
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-hengduan",
+        "name": "横断山脉",
+        "transition": 1,
+        "schematic": true,
+        "source": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "复用目录中的概略山系走向；非测绘边界"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            98.8,
+            32.2
+          ],
+          [
+            99.1,
+            31
+          ],
+          [
+            99.5,
+            29.6
+          ],
+          [
+            99.6,
+            28.1
+          ],
+          [
+            99.5,
+            26.5
+          ],
+          [
+            99.1,
+            24.6
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-greater-khingan",
+        "name": "大兴安岭",
+        "transition": 2,
+        "schematic": true,
+        "source": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "复用目录中的概略山系走向；非测绘边界"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            123.2,
+            53
+          ],
+          [
+            123,
+            51.5
+          ],
+          [
+            122.5,
+            50
+          ],
+          [
+            121.5,
+            48.5
+          ],
+          [
+            120.3,
+            47
+          ],
+          [
+            119.1,
+            45.5
+          ],
+          [
+            118.2,
+            43.5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-taihang",
+        "name": "太行山脉",
+        "transition": 2,
+        "schematic": true,
+        "source": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "复用目录中的概略山系走向；非测绘边界"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            115.5,
+            40.3
+          ],
+          [
+            114.9,
+            39.4
+          ],
+          [
+            114.3,
+            38.5
+          ],
+          [
+            113.7,
+            37.5
+          ],
+          [
+            113.4,
+            36.4
+          ],
+          [
+            112.7,
+            35.3
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-wushan",
+        "name": "巫山",
+        "transition": 2,
+        "schematic": true,
+        "source": "https://www.cqws.gov.cn/xzfbm_73744/sfj_1/zwgk_72016/fdzdgknr/sfxm/202503/W020250812389403784932.pdf",
+        "contextSource": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "依据山系所在区域与东北—西南走向人工概括，仅供教学示意；不是规划界线或峰脊测绘"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            109.7,
+            31.7
+          ],
+          [
+            109.9,
+            31.2
+          ],
+          [
+            110.1,
+            30.7
+          ],
+          [
+            110.2,
+            30.2
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "step-xuefeng",
+        "name": "雪峰山",
+        "transition": 2,
+        "schematic": true,
+        "source": "https://www.hjs.gov.cn/hjs/c106170/202209/4f26dee08d564d06a96c885945083320.shtml",
+        "contextSource": "https://igsnrr.cas.cn/cbkx/kpyd/zgdl/cndm/202009/t20200910_5692389.html",
+        "method": "依据山系所在区域与东北—西南走向人工概括，仅供教学示意；不是规划界线或峰脊测绘"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            111.1,
+            28.6
+          ],
+          [
+            110.7,
+            28.0
+          ],
+          [
+            110.3,
+            27.4
+          ],
+          [
+            110.1,
+            27.0
+          ],
+          [
+            109.9,
+            26.5
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "profile-line",
+        "name": "西—东DEM采样折线",
+        "transition": 0,
+        "schematic": false,
+        "source": "profile.json",
+        "method": "与剖面采样完全一致；不是河流"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            82,
+            33
+          ],
+          [
+            90,
+            33
+          ],
+          [
+            98,
+            32
+          ],
+          [
+            104.1,
+            30.7
+          ],
+          [
+            110.2,
+            31
+          ],
+          [
+            114.3,
+            30.6
+          ],
+          [
+            121.4,
+            31.2
+          ]
+        ]
+      }
+    }
+  ]
+}

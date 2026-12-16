@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#0a1d25">
+ <meta name="description" content="在秦岭真实高程地形上徒步、滑翔或俯瞰群山。从云端或山脊出发，亲手控制翼装转向和降落。">
+ <title>鳌太线 · 赛博穿越 | 中国山川</title>
+ <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%2317353a'/%3E%3Cpath d='M7 34 20 13 28 27 34 19 43 34Z' fill='none' stroke='%23efce8b' stroke-width='2'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/aotai-CWeh-_PY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.module-BCtNVFZH.js">
+  <link rel="stylesheet" crossorigin href="./assets/aotai-CfDh6dvi.css">
+</head>
+<body class="walking">
+ <main id="view" aria-label="鳌太线虚拟徒步、翼装飞行与飞越">
+  <canvas id="flight" aria-label="秦岭三维地形，徒步时拖动环顾，轻点隐藏控件，翼装飞行时拖动转向和俯仰，全景时可滚轮或双指缩放"></canvas>
+  <div class="shade"></div>
+  <div id="anchors"><div id="cursor" hidden></div></div>
+ </main>
+
+ <header>
+  <div class="brand">
+   <a class="circle atlas-link" id="back" href="./index.html" aria-label="返回中国山川全国图" title="返回中国山川全国图">
+    <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+   </a>
+   <div>
+    <h1>鳌太线<span>赛博穿越</span></h1>
+    <p>QINLING <i></i> AOTAI TRAVERSE</p>
+   </div>
+  </div>
+  <nav class="lenses" aria-label="镜头模式">
+   <button data-mode="follow" aria-pressed="true" title="低空跟随">
+    <svg viewBox="0 0 24 24"><path d="M3 10 21 3l-7 18-3-8-8-3Zm8 3L21 3"/></svg><span>跟随</span>
+   </button>
+   <button data-mode="overview" aria-pressed="false" title="全景俯瞰">
+    <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m1 1 6-8 4 5 2-2 4 5"/></svg><span>全景</span>
+   </button>
+   <button data-mode="orbit" aria-pressed="false" title="自由旋转">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10.7" ry="4.8" transform="rotate(-32 12 12)"/><path d="M6 13a8 8 0 0 1 9-9m3 7a8 8 0 0 1-9 9"/></svg><span>自由</span>
+   </button>
+  </nav>
+  <div class="tools">
+   <button id="passage" title="从晨光走到星河（J）" aria-label="穿越一昼夜">
+    <svg viewBox="0 0 24 24"><path d="M2 15h20M6 15a6 6 0 1 1 12 0M6 19h12M12 3V1m8 7 2-2M4 8 2 6"/></svg>穿越一昼夜
+   </button>
+   <button id="wingsuit" title="云端起飞或从山脊跃下" aria-label="翼装飞行">
+    <svg viewBox="0 0 28 22"><path d="M1 4l10 3 3-4 3 4 10-3-7 8-4 1 1 5-3-1-3 1 1-5-4-1z"/><path d="m6 9 5 1m11-1-5 1"/></svg>翼装飞行
+   </button>
+   <button id="suit-back" aria-label="返回徒步"><svg viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M4 12h10q6 0 6 6"/></svg>返回徒步</button>
+   <button id="suit-pause" class="circle" aria-label="暂停飞行" title="暂停飞行（P）" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+   <button id="perspective" title="切换至空中全景" aria-label="空中全景">
+    <svg viewBox="0 0 24 24"><path d="M2 5Q12 9 22 5v14q-10-4-20 0Z"/><path d="m3 16 5-5 4 4 4-6 5 6"/><circle cx="12" cy="10" r=".7"/></svg><span>全景</span>
+   </button>
+   <button id="photo" class="circle" title="定格摄影（G）" aria-label="定格摄影">
+    <svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/><path d="M18 9h1"/></svg>
+   </button>
+   <button id="ambient" class="circle" aria-label="关闭环境声" aria-pressed="true" title="关闭环境声（M）">
+    <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg>
+   </button>
+   <button class="circle" id="cinema" aria-label="收起解说" aria-pressed="false" title="收起解说（H）">
+    <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3.2"/><path class="slash" d="M4 3 20 21"/></svg>
+   </button>
+   <button class="circle" id="about" aria-label="体验说明与数据来源" title="体验说明与数据来源"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M11 11h1v6m-1 0h2"/><circle cx="12" cy="7.6" r=".85" fill="currentColor"/></svg></button>
+   <button class="circle" id="expand" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path id="expand-path" d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/></svg></button>
+  </div>
+ </header>
+
+ <aside id="nature" aria-label="山间环境" hidden>
+  <svg width="0" height="0" class="sky-icons" aria-hidden="true">
+   <defs>
+    <symbol viewBox="0 0 24 24" id="sky-night"><path d="M12 3a9 9 0 1 0 9 12A9 9 0 0 1 12 3ZM18 3v6m-3-3h6m-1 4.5h3m-1.5-1.5v3"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sky-clear"><circle cx="12" cy="12" r="4.7"/><path d="M12 1.6v2.3m0 16.2v2.3M1.6 12h2.3m16.2 0h2.3M4.6 4.6l1.6 1.6m11.6 11.6 1.6 1.6m-14.8 0 1.6-1.6M17.8 6.2l1.6-1.6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sky-cloud"><path d="M6 19a4.3 4.3 0 0 1 .3-8.6 6.4 6.4 0 0 1 12.6 1.4 3.7 3.7 0 0 1-.4 7.2H6Z"/><path d="M4.6 7.6A4.7 4.7 0 0 1 11.3 3"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sky-mist"><path d="m2 12 5.4-8 4.9 7.3m-1.4-2 3-3.8 5.6 6.5M2 15.7h13m3 0h4M5 20h6m3 0h6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sky-rain"><path d="M5.7 14.2A3.9 3.9 0 0 1 6 6.5a6.3 6.3 0 0 1 12.4.9 3.4 3.4 0 1 1 0 6.8M9 13l-2.4 5.6m6.4-4.4-3 7.3m7-8.5-2.4 5.6"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sky-snow"><path d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3M2.5 6.5l19 11M2.7 10l4.1-1.1-1.1-4m15.6 9.2-4.1 1 1.1 4M2.5 17.5l19-11M2.7 14l4.1 1.1-1.1 4M21.3 10l-4.1-1.1 1.1-4"/></symbol>
+    <symbol viewBox="0 0 24 24" id="sky-auto"><path d="M3 6h2c6.1 0 7.2 12 13.1 12H22m-3-3 3 3-3 3M3 18h2q2.7 0 4.7-3.4M14.3 9.4Q16 6 18.3 6H22m-3-3 3 3-3 3"/></symbol>
+   </defs>
+  </svg>
+  <button id="nature-toggle" aria-expanded="false" aria-controls="nature-menu" aria-label="天气与野生动物 · 昼夜">
+   <svg aria-hidden="true"><use id="weather-icon" href="#sky-clear"/></svg>
+   <span id="sky-name"></span><span id="sky-clock"></span><svg class="nature-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+  </button>
+  <div id="nature-menu" hidden>
+   <section id="day-panel" aria-label="模拟昼夜">
+    <div class="sky-top"><strong>山间时刻</strong><span id="day-time"></span>
+     <button id="time-run" aria-pressed="true" title="约四分钟一昼夜"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3v10m5-10v10"/></svg><span>自动</span></button>
+    </div>
+    <label class="sun-path">
+     <input type="range" id="day-seek" aria-label="模拟时间" min="0" max="1439" value="364" step="1">
+     <span aria-hidden="true"><i>0</i><i>6</i><i>12</i><i>18</i><i>24</i></span>
+    </label>
+    <div id="time-presets" role="group" aria-label="晴空观景">
+     <button data-time="dawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M8 20h8M6.5 17a5.5 5.5 0 1 1 11 0M12 2v6m-3-3 3-3 3 3M4.2 9.5 6 11M20 9.5 18 11"/></svg>日出</button>
+     <button data-time="day"><svg aria-hidden="true"><use href="#sky-clear"/></svg>白昼</button>
+     <button data-time="dusk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M8 20h8M6.5 17a5.5 5.5 0 1 1 11 0M12 2v6M9 5l3 3 3-3M4.2 9.5 6 11M20 9.5 18 11"/></svg>日落</button>
+     <button data-time="stars"><svg aria-hidden="true"><use href="#sky-night"/></svg>星夜</button>
+    </div>
+    <p>点选时段切至晴朗，拖动时间保留天气</p>
+   </section>
+   <section id="weather-panel" aria-label="山间天气与野生动物">
+   <div class="sky-top"><strong>山间天气</strong><span id="sky-mode"></span></div>
+   <div id="sky-presets" role="group" aria-label="选择模拟天气"></div>
+   <button id="show-animals" role="switch" aria-checked="true" aria-label="野生动物">
+    <svg viewBox="0 0 26 24" aria-hidden="true"><path d="M3 8c2 1 4 1 6 0 1 2 2 3 4 3s3-1 4-3c2 1 4 1 6 0-1 3-2 4-5 4l-2 7-3 2-3-2-2-7c-3 0-4-1-5-4Z"/><path d="M9 9Q4 7 6 2q2 5 5 4m6 3q5-2 3-7-2 5-5 4m-4 10h.1m3.8 0h.1"/></svg>
+    野生动物 <small>羚牛 · 金雕</small><i></i>
+   </button>
+   </section>
+  </div>
+ </aside>
+ <section id="studio" aria-label="定格摄影" hidden>
+  <div id="finder" tabindex="-1" aria-label="拖动环顾，滚轮变焦"></div>
+  <div class="camera-top">
+   <button id="photo-exit"><svg viewBox="0 0 24 24"><path d="M21 12H3m7-7-7 7 7 7"/></svg>退出摄影 <kbd>G</kbd></button>
+   <div id="subjects" aria-label="取景主体"></div>
+   <div class="photo-extras"><button id="photo-grid" aria-pressed="false">网格</button><button id="photo-reset">复位</button></div>
+  </div>
+  <div class="capture-tools">
+   <label for="focal-length"><b id="lens-value">24 mm</b><input id="focal-length" aria-label="模拟焦距（毫米）" type="range" min="10" max="220" value="24"></label>
+   <button id="shutter" aria-label="拍摄" title="拍摄（空格）"></button>
+   <div id="review" hidden>
+    <button id="open-album" title="打开本次相册（B）" disabled><img id="last-frame" alt="相册"><span id="photo-count"></span></button>
+    <a id="save-last" download>下载原图 <small id="print-size"></small></a>
+   </div>
+   <p>拖动取景　·　滚轮变焦　·　空格拍摄</p>
+  </div>
+  <div id="album" role="dialog" aria-modal="true" aria-label="本次相册" hidden>
+   <div class="album-head"><h2>山中留影</h2><span>本次暂存最近 12 张，离开前请下载</span><button id="album-close">返回取景</button></div>
+   <div class="film">
+    <button id="album-prev" aria-label="上一张">‹</button><img id="album-image" alt=""><button id="album-next" aria-label="下一张">›</button>
+   </div>
+   <div class="print-details"><span id="album-caption"></span><a id="album-save" download>下载原图</a></div>
+   <div id="proofs"></div>
+  </div>
+ </section>
+ <div id="dissolve"></div>
+ <section id="hike" aria-label="徒步控制" hidden>
+  <div class="place">
+   <div id="walk-stats" title="只统计当前徒步中沿地形走过的距离与累计上升">已行走　<span id="travelled">0 m</span><i></i>爬升　<span id="climbed">0 m</span></div>
+   <button id="location" aria-expanded="false" aria-controls="clearings" title="换一处风景（V）">
+    <span id="landmark">鳌山草甸</span>
+    <svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg>
+   </button>
+   <p>虚拟体验　·　保护区禁止擅自穿越</p>
+   <div id="clearings" role="group" aria-label="选择徒步起点" hidden></div>
+  </div>
+  <div id="journey-bar" hidden>
+   <div id="chapter-title"></div>
+   <div class="chapter-controls">
+    <button id="chapter-toggle">暂停</button>
+    <button id="chapter-skip">下一幕</button>
+    <button id="journal" hidden>相册</button>
+    <button id="chapter-exit">自由行走</button>
+   </div>
+   <div class="progress-line"><i id="chapter-progress"></i></div>
+  </div>
+  <div class="pace">
+   <button id="walk" aria-pressed="false" title="沿视线自动前行或停步（空格）">
+    <svg viewBox="0 0 24 24">
+     <g class="boots" fill="currentColor" stroke="none"><path d="M4 12c.6-2-1.6-4.6-.8-7.8.9-3.7 5.4-3.3 6.4.6.7 2.5-.9 5.2-.8 7.1zm.1 1.5 4.6-.2c.5 4.6-4.8 4.7-4.6.2ZM15 18c0-2.1-1.7-4.7-.8-7.9 1-3.8 5.3-3.9 6.4-.2.8 2.7-1.6 5.8-1.3 8.1zm0 1.3h4.4c0 4.8-4.7 4.4-4.4 0Z"/></g>
+     <path class="halt" stroke-width="4" d="M8 5v14M16 5v14"/>
+    </svg>
+    <span id="motion">开始行走</span>
+   </button>
+   <p><span class="keytip">WASD 移动　·　Shift 快走　·　</span><span class="touch-tip">长按前行　·　</span>拖动转向　·　F 锁定鼠标</p>
+  </div>
+  <div class="balance">
+   <button id="walk-camera" title="切换人称（C）"><span id="camera-name">第三人称</span> <kbd>C</kbd></button>
+   <button id="headlamp" title="打开头灯（L）" aria-label="头灯" aria-pressed="false">
+    <svg viewBox="0 0 24 24"><path d="m2 6 6 2M1 12h7m-6 6 6-2M12 6v12h3a6 6 0 0 0 0-12zM15 7v10"/></svg>
+   </button>
+   <button id="ahead" title="看向前方（R）" aria-label="看向前方"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/><path d="m8 13 4-4 4 4m-4-4v7"/></svg></button>
+   <button id="steady" aria-pressed="false" title="减轻步伐晃动">
+    <svg viewBox="0 0 24 24"><path d="m2 12 3-1 3 5 4-12 4 15 3-7h3"/></svg><span>平稳视角</span>
+   </button>
+  </div>
+ </section>
+ <section id="wings" aria-label="翼装飞行控制" data-phase="ready" hidden>
+  <div class="air-lens" role="group" id="air-lens" aria-label="飞行视角">
+   <button id="air-chase" aria-pressed="true" title="俯瞰山峦，近地自动收回（C）">
+    <svg viewBox="0 0 24 24"><path d="m2 10 10-6 10 6-10 6zM2 15l10 6 10-6"/></svg><span id="air-chase-label">俯瞰</span>
+   </button>
+   <button id="air-eyes" aria-pressed="false" title="第一人称（C）">
+    <svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.2"/></svg>第一人称
+   </button>
+  </div>
+  <div id="stick" hidden><i></i></div>
+  <div class="airsight" aria-hidden="true"><svg viewBox="0 0 64 24"><path d="M3 11h16l5 4m16 0 5-4h16"/><circle cx="32" cy="12" r="2.6"/></svg></div>
+  <div class="air-panel">
+   <div class="air-stage" role="status" id="air-stage"></div>
+   <h2 id="air-title">翼装飞行</h2>
+   <p id="air-result" hidden></p>
+   <div class="air-console">
+    <div class="air-reading air-speed"><span>速度</span><div><b id="air-speed">0</b><small>km/h</small></div></div>
+    <button id="air-action">
+     <svg viewBox="0 0 28 24" class="leap-icon"><path d="M2 5l9 3 3-4 3 4 9-3-7 8-3 1 1 6-3-1-3 1 1-6-3-1z"/><path d="M2 12l3 3m21-3-3 3"/></svg>
+     <svg viewBox="0 0 26 25" class="open-icon"><path d="M2 12a11 10 0 0 1 22 0q-2-2-5 0-6-2-12 0-3-2-5 0ZM7 12Q8 2 13 2q5 0 6 10M2 12l10 9h2l10-9M7 12l5 9m7-9-5 9"/></svg>
+     <svg viewBox="0 0 24 24" class="descend-icon"><path d="M5 6l7 6 7-6m-14 7 7 6 7-6"/></svg>
+     <span id="air-label">云端起飞</span>
+    </button>
+    <button id="air-boost" type="button" hidden aria-label="按住加速" aria-keyshortcuts="Shift" aria-pressed="false" title="按住加速至 12 倍（Shift），松开恢复">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-14 7 7-7 7"/></svg>
+     <span id="boost-label">按住加速</span>
+    </button>
+    <button id="air-origin"><svg viewBox="0 0 24 24"><path d="M2 19 10 5l5 8 2-3 5 9zM7 10l3 2 3-2"/></svg><span id="origin-label">换到山脊</span></button>
+    <button id="air-reset" hidden>返回起跳点</button>
+    <div class="air-reading air-height"><span>离地</span><div><b id="air-height">0</b><small>m</small></div></div>
+   </div>
+   <p id="air-tip"></p>
+  </div>
+ </section>
+ <aside class="camera" aria-label="视角工具">
+  <button id="north" title="指北" aria-label="指北">
+   <svg id="dial" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" stroke-width="1" stroke-opacity=".55"/>
+    <circle cx="32" cy="32" r="26" stroke-dasharray="1.1 3.43786" stroke-width="3" opacity=".55"/>
+    <path d="M32 17 25 35l7-4 7 4Z" fill="var(--gold)" stroke="none"/><path d="m32 47 7-12-7-4-7 4Z" fill="#ebe8d8" stroke="none"/>
+    <text x="32" y="15" text-anchor="middle" fill="white" stroke="none" font-size="9">N</text>
+   </svg>
+  </button>
+  <div class="zoom"><button id="plus" aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+   <button id="minus" aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <button id="relief" aria-label="切换地形垂直倍率" title="切换地形垂直倍率"><span>起伏</span><b id="gain">1.6×</b></button>
+ </aside>
+
+ <section class="hud" id="hud" aria-label="飞越控制" hidden>
+  <div class="summary">
+   <article>
+    <div class="chapter-no"><span id="number"></span><span> / 05</span><i></i><span id="theme"></span></div>
+    <h2 id="name"></h2>
+    <p id="caption"></p>
+   </article>
+   <div class="altitude">
+    <div><svg viewBox="0 0 28 16"><path d="M1 15 10 2l6 8 4-5 7 10H1Zm6-8 3 2 3-2"/></svg>地表海拔 <span>DEM</span></div>
+    <strong id="height"></strong><small>m</small>
+   </div>
+  </div>
+  <div class="console">
+   <div class="transport">
+    <button id="previous" title="上一段" aria-label="上一段"><svg viewBox="0 0 24 24"><path d="M5 5v14M19 5 8 12l11 7z"/></svg></button>
+    <button id="play" aria-label="播放飞越" title="播放飞越（空格）">
+     <svg viewBox="0 0 24 24"><path id="play-path" d="M7 4 20 12 7 20Z" fill="currentColor"/></svg>
+    </button>
+    <button id="next" title="下一段" aria-label="下一段"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l11 7-11 7z"/></svg></button>
+   </div>
+   <div class="profile">
+    <div id="track">
+     <svg id="profile" viewBox="0 0 1200 68" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+       <linearGradient id="fill" x2="0" y2="1"><stop stop-color="#cbe7e0" stop-opacity=".38"/><stop offset="1" stop-color="#97cbc5" stop-opacity=".05"/></linearGradient>
+       <linearGradient id="lit" x2="0" y2="1"><stop stop-color="#ffdb87" stop-opacity=".75"/><stop offset="1" stop-color="#f5be57" stop-opacity=".12"/></linearGradient>
+       <clipPath id="elapsed"><rect id="covered" y="0" width="0" height="68"/></clipPath>
+      </defs>
+      <path class="fill" fill="url(#fill)"/><path class="line" stroke="#b4ccc9"/>
+      <g clip-path="url(#elapsed)"><path class="fill" fill="url(#lit)"/><path class="line" stroke="#ffda84"/></g>
+     </svg>
+     <div id="ticks"></div><div id="needle"><i></i></div>
+     <div id="tooltip" hidden></div>
+     <input id="seek" type="range" aria-label="沿高程剖面定位" min="0" max="96000" value="0" step="1">
+    </div>
+    <div id="chapters" role="group" aria-label="选择地貌章节"></div>
+   </div>
+   <div class="timing"><div class="time"><span id="position">00:00</span> / <span id="total">01:36</span></div>
+    <button id="speed" title="切换播放速度" aria-label="切换播放速度">1×</button>
+   </div>
+  </div>
+  <footer>
+   <p><svg viewBox="0 0 20 20"><path d="M10 2 3 5v4c0 5 7 9 7 9s7-4 7-9V5L10 2Z"/><path d="M10 14c0-4 1-6 3-8-4 1-7 3-3 6"/></svg>空中镜头示意 <i></i> 保护区禁止擅自穿越<span id="cinema-gain"></span></p>
+   <p class="hint"><span id="tip">拖动旋转　滚轮缩放　拖动剖面定位</span></p>
+   <p class="credit">Mapzen Terrain <i></i> USGS SRTM</p>
+  </footer>
+ </section>
+
+ <div id="loading" role="status">
+  <svg viewBox="0 0 72 44"><path d="M3 39 24 9 37 28 49 13 69 39ZM16 21l8 4 7-5M42 22l8 4 6-4"/><circle cx="39" cy="8" r="4"/></svg>
+  <span id="message">准备秦岭地形</span>
+  <progress id="progress" max="1" value="0"></progress><button id="retry" hidden>重新加载</button>
+ </div>
+ <div id="notice" role="status" hidden></div>
+
+ <dialog id="info">
+  <button id="close" aria-label="关闭说明"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  <p class="eyebrow">中国山川　/　秦岭</p><h2>鳌太线 · 赛博穿越</h2>
+  <p>七处起点共用一片真实比例的秦岭地形。默认跟随重装徒步者，按 C 切到约 1.65 米高的第一人称。草木、岩块、步态、天气与环境音为模拟。</p>
+  <p class="protection">这里涉及太白山自然保护区核心区。未经批准禁止穿越。镜头跨越陡崖与深谷，不能用于实地导航。</p>
+  <h3>键鼠徒步</h3>
+  <p>按住 W 朝镜头方向前进，S 反向，A / D 左右平移。按住 Shift 加快脚步，空格自动走或停步。按住鼠标左键拖动转向，也可以按 F 锁定鼠标，直接移动鼠标转向，按 Esc 释放。左右方向键也能转身。</p>
+  <p>滚轮调整跟随距离，R 看向角色正前方。夜间头灯自动点亮，按 L 手动开关。H 或轻点画面收起控制，M 切换声音。「平稳视角」减轻步伐晃动。</p>
+  <p>按 V 或点左下角地名可换起点。走出草甸后仍可自由探索，坡度会影响步速，靠近大石与树干时会顺势绕开。行走距离沿地面累计，爬升只累计上坡，手动换景会重新计数。到达高程数据边缘时请转身。</p>
+  <label class="wind-control"><input type="checkbox" id="wind" checked>风雨声<span>关掉山风和雨声，仍可听见脚步。右上角扬声器控制全部声音。</span></label>
+  <h3>穿越一昼夜</h3>
+  <p>按 J 从晨曦草甸走入峡谷与溪滩，最后在拔仙台看星河。七幕之间的空中飞越可以跳过，飞越和跳转的距离不计入徒步。空格暂停或继续，按 WASD、J 或「自由行走」接管。飞越中接管会落到下一幕起点。手选天气或时刻也会退出旅程。</p>
+  <h3>定格摄影</h3>
+  <p>徒步或翼装中按 G 定格，拖动构图，滚轮变焦，空格拍摄。选择画面顶部的主体可环绕取景，R 回到原景，B 查看相册，Esc 或 G 返回。飞行中退出摄影后按空格继续飞行。</p>
+  <p>焦距为模拟值。照片按当前渲染尺寸生成，不带操作界面。网页只在本次打开期间暂存最近 12 张，离开前请下载喜欢的照片。</p>
+  <h3>山间时刻</h3>
+  <p>天气图标里可以调时间。约四分钟走完一昼夜，点「自动」可暂停，拖动时间轴会锁定时刻。选日出、白昼、日落或星夜会切换为晴朗。徒步和起飞前选日出、日落或星夜，镜头会转向太阳或银河。徒步按 R 回正。起飞时恢复原航向，飞行中切换时段保留当前方向。</p>
+  <p>云雨会遮住星光。时间、日弧、星点与银河为景观模拟，不对应实时天象或精确星图。夜间保留辅助环境光，便于看清山脊和落点。</p>
+  <h3>山间天气与野生动物</h3>
+  <p>点天气图标可固定晴朗、流云、山雾、阵雨或飘雪。选「随机」重新抽取，随后天气会逐渐变化。徒步和翼装共用天气，风雨不影响飞行操控。这里模拟的是山间气氛，不提供实时预报。</p>
+  <p>留意草坡上低头觅食的秦岭羚牛，以及在山脊上空盘旋的金雕。可以在天气面板里关闭野生动物。动物模型、位置和行为均为虚拟创作，不代表实时分布或观测点。</p>
+  <p><a href="https://lyj.baoji.gov.cn/col1181/col1190/202609/t20260930_1306746.html" target="_blank" rel="noopener">宝鸡市林业局 · 太白山羚牛记录</a>　<a href="https://sthjt.shaanxi.gov.cn/xxgk/fdnr/zcgh/202105/P020250227647255162702.pdf#page=148" target="_blank" rel="noopener">陕西省生态环境厅 · 秦岭重点保护野生动物名录</a></p>
+  <h3>翼装飞行</h3>
+  <p>默认从地形上方 1,500 米开始。拖动选择方向，按空格或点「云端起飞」开始滑翔。也可以点「换到山脊」，再点「跃出山脊」。按 C 或点顶部按钮切换俯瞰与第一人称，贴地时视角自动收回。</p>
+  <p>左右拖动转向，上推俯冲、下拉抬头，松手后沿新方向飞。键盘可用 A / D 转向、W / S 调整俯仰，方向键也可用。</p>
+  <p>高空滑翔时按住 Shift 或屏幕上的「按住加速」，约 1 秒到 2.5 倍，持续按住约 2.5 秒可达 12 倍。松开恢复。加速时下降更快、转弯半径更大。靠近山坡或开伞时自动收速，按钮显示当前倍率。峡谷林下与溪流石滩共用石海起飞场，返回徒步时回到原地。</p>
+  <p>滑翔时按空格或点「开伞」，接近地表会辅助开伞。伞下仍能转向，按 W 加速下降、S 减速，临近地面自动缓降。碰到陡坡可重试。P 暂停或继续，R 返回起跳点，M 开关声音。飞行前开启平稳视角可减轻侧倾。</p>
+  <p>离地高度是游戏人物到脚下地形的垂直距离。林木、石块、云雾和投影为模拟效果，着陆依据地形网格判定。起降位置与速度仅供游戏体验，不可用于现实选址、操作或导航。</p>
+  <h3>空中全景</h3><p>金线仅表示航拍构图的地面投影。草甸与石海为区域主题，不标记具体地物边界。</p>
+  <p>空格播放或暂停，左右方向键前后移动，点章节或拖动剖面跳转。拖动山体即可接管镜头，滚轮或双指缩放。选择跟随回到自动运镜。按 H 或点击眼睛图标收起或展开解说。</p>
+  <h3>地形与高程</h3>
+  <p>2026 年 12 月 12 日补充采集 <a target="_blank" rel="noopener" href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>。12 月 14 日从原有 130 块 z12 Terrarium 瓦片提取 2,231,361 个高程样点。主脊采样间距约 31.7 米，外围抽稀。经纬度基于 WGS 84，按北纬 34° 修正墨卡托平面尺度。受光、坡向和峡谷遮蔽由地形推算。地表材质、树木位置和天气仅作视觉表现。</p>
+  <p>DEM 读数为镜头焦点下的地表模型高程，取整到米。格网间距不等同测量精度，峰顶读数可能低于文献值。起伏倍率只改变画面，剖面与读数保持原值。</p>
+  <h3>峡谷与溪流</h3>
+  <p>这里的溪流是景观模拟。根据本次加载的真实高程，在山谷内沿三角网相邻顶点推算连续下行的水面。位置、水宽、水深、流速和石滩都未经实测，不可用于路线选择或涉水判断。</p><p><a href="./data-sources.md" target="_blank" rel="noopener">查看公开版数据说明</a></p>
+  <h3>资料与许可</h3>
+  <p>近景材质来自 Poly Haven（CC0），只表现质感，非秦岭现场影像。<a href="https://polyhaven.com/a/lichen_rock" target="_blank" rel="noopener">地衣岩石</a> · <a href="https://polyhaven.com/a/stony_dirt_path" target="_blank" rel="noopener">碎石土</a> · <a href="https://polyhaven.com/a/rocky_terrain" target="_blank" rel="noopener">岩质地表</a></p>
+  <p><a target="_blank" rel="noopener" href="https://nyncj.baoji.gov.cn/col4165/col4170/202510/t20251016_1219276.html">太白山自然保护区 · 2025 年 10 月</a>　<a target="_blank" rel="noopener" href="https://dfz.shaanxi.gov.cn/zslm/fzzlk/xbsxsz/szdylpdf/201411/P020240923636224295524.pdf#page=75">《太白山志》</a>　<a target="_blank" rel="noopener" href="https://www.nwu.edu.cn/info/1064/15945.htm">西北大学地质解读</a></p>
+  <p><a target="_blank" rel="noopener" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen / Tilezen 地形署名</a> · SRTM terrain data courtesy of the U.S. Geological Survey.</p>
+  <details><summary>Three.js r187 · MIT 许可</summary><pre id="license"></pre></details>
+ </dialog>
+ <noscript>本体验需要启用 JavaScript 和 WebGL 2。请使用支持硬件加速的现代浏览器打开。</noscript>
+</body>
+</html>
