@@ -1,6 +1,10 @@
 # 第三方数据、素材与软件
 
-[MIT 许可](LICENSE)覆盖本项目的原创代码。原始数据、加工后的地理文件、影像、素材与第三方软件分别沿用各自条款。下表区分克隆时获得的文件和在本地生成的文件。此仓库不提供可直接再次分发的地图数据包。
+[MIT 许可](LICENSE)覆盖本项目的原创代码。原始数据、加工后的地理文件、影像、素材与第三方软件分别沿用各自条款。下表区分克隆时获得的文件和在本地生成的文件。开源代码的许可不自动覆盖地图数据或构建产物。
+
+## GitHub Pages 在线版
+
+[在线数据说明](docs/pages-data.md)与[公开版生成程序](scripts/prepare-pages.py)记录了来源及处理方式。地形来自 Mapzen，按原分辨率或面积平均压缩。河道取自 Natural Earth 和 OpenStreetMap。[河网 GeoJSON](https://chenjinbo94bit-alt.github.io/shanchuan-3d/data/rivers.geojson) 中的长江宜宾至入海口部分由 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 提供，按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 分发。秦岭溪流仅根据高程网格独立模拟。该构建不获取或分发 HydroRIVERS 及其河道派生文件。
 
 ## 在本地获取和生成
 
@@ -10,7 +14,7 @@
 | [HydroRIVERS v1.0](https://www.hydrosheds.org/products/hydrorivers) | 从官方源取得亚洲和西伯利亚两个 ZIP。在本机生成全国河网与秦岭溪流参考线。原包与这两份生成结果均未提交。 | HydroRIVERS / HydroSHEDS。获取前请阅读 [HydroSHEDS License Agreement](https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf#page=24) 和 [HydroRIVERS 技术说明](https://data.hydrosheds.org/file/technical-documentation/HydroRIVERS_TechDoc_v10.pdf)。 |
 | [NASA GIBS](https://nasa-gibs.github.io/gibs-api-docs/) | 卫星增强模式按需请求 Blue Marble 与 Global WELD 历史合成影像。 | 感谢 NASA GIBS 和 ESDIS 提供影像服务。[NASA 媒体使用指南](https://www.nasa.gov/nasa-brand-center/images-and-media/)适用。 |
 
-**HydroSHEDS v1**　由上述脚本在本机生成的地图使用 HydroSHEDS version 1 database，© World Wildlife Fund, Inc. (2006–2022)。WWF 未评估本项目的加工结果，对其准确性、完整性、时效性与用途适合性不作保证。上游还包括 USGS、NASA、ESRI、CIAT、UNEP-WCMC、WWF、澳大利亚联邦与英国王室的授权资料。请参阅[权利声明及分发条款原文](https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf#page=25)和 [HydroSHEDS](https://www.hydrosheds.org/)。
+**HydroSHEDS v1**　由完整版脚本在本机生成的地图使用 HydroSHEDS version 1 database，© World Wildlife Fund, Inc. (2006–2022)。WWF 未评估本项目的加工结果，对其准确性、完整性、时效性与用途适合性不作保证。上游还包括 USGS、NASA、ESRI、CIAT、UNEP-WCMC、WWF、澳大利亚联邦与英国王室的授权资料。请参阅[权利声明及分发条款原文](https://data.hydrosheds.org/file/technical-documentation/HydroSHEDS_TechDoc_v1_4.pdf#page=25)和 [HydroSHEDS](https://www.hydrosheds.org/)。
 
 引用 Lehner, B. & Grill, G. (2013). *Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems*. Hydrological Processes, 27(15), 2171–2186. [DOI 10.1002/hyp.9740](https://doi.org/10.1002/hyp.9740).
 

@@ -44,9 +44,9 @@ def encode(samples, zoom, x, y, bits):
     return head + body
 
 
-def make_grid(key, tiles, destination):
+def make_grid(key, tiles, destination, source):
     zoom, x, y = map(int, key.split('/'))
-    original = DIST / 'terrain' / (key + '.png')
+    original = source / 'terrain' / (key + '.png')
     source_hash = hashlib.sha256(original.read_bytes()).hexdigest()
     if source_hash != tiles[key]['sha256']:
         raise ValueError(f'原始地形与清单不符 {key}')
@@ -80,29 +80,38 @@ def make_grid(key, tiles, destination):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('destination', type=Path, help='新的输出目录，避免覆盖过往发布包')
-    out = parser.parse_args().destination.resolve()
+    parser.add_argument('--terrain-only', action='store_true', help='仅压缩 public 中的原始高程，不复制本地站点')
+    args = parser.parse_args()
+    out = args.destination.resolve()
+    source = ROOT / 'public' if args.terrain_only else DIST
     if out.exists() or out.is_relative_to(DIST):
         raise SystemExit('请指定 dist 以外的全新发布目录')
-    manifest = json.loads((DIST / 'terrain/manifest.json').read_text())
+    manifest = json.loads((source / 'terrain/manifest.json').read_text())
     tiles = manifest['tiles']
-    images = json.loads((DIST / 'imagery/manifest.json').read_text())['tiles']
+    images = json.loads((source / 'imagery/manifest.json').read_text())['tiles']
     # 近景整块共享一份投影纹理，检查打包文件与加工清单，禁止以过期或损坏资源替换。
-    detail = json.loads((DIST / 'imagery/everest.json').read_text())
-    if hashlib.sha256((DIST / 'imagery/everest.webp').read_bytes()).hexdigest() != detail['sha256']:
+    detail = json.loads((source / 'imagery/everest.json').read_text())
+    if hashlib.sha256((source / 'imagery/everest.webp').read_bytes()).hexdigest() != detail['sha256']:
         raise ValueError('珠峰近景与影像清单不符')
     for key in tiles:
         if 3 <= int(key.split('/')[0]) <= 5:
-            image = (DIST / 'imagery' / (key + '.jpg')).read_bytes()
+            image = (source / 'imagery' / (key + '.jpg')).read_bytes()
             if hashlib.sha256(image).hexdigest() != images[key]['sha256']:
                 raise ValueError(f'卫星概览与校验清单不符 {key}')
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         stage = Path(tmp) / 'site'
-        shutil.copytree(DIST, stage, ignore=shutil.ignore_patterns('terrain', '.DS_Store', '*.map'))
+        if not args.terrain_only:
+            shutil.copytree(source, stage, ignore=shutil.ignore_patterns('terrain', '.DS_Store', '*.map'))
         with ThreadPoolExecutor(5) as pool:
-            blocks = dict(pool.map(lambda k: make_grid(k, tiles, stage), sorted(tiles)))
+            blocks = dict(pool.map(lambda k: make_grid(k, tiles, stage, source), sorted(tiles)))
         manifest.update(codec=CODEC, tiles=blocks, bytes=sum(t['bytes'] for t in blocks.values()))
         (stage / 'terrain/manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':')))
+        if args.terrain_only:
+            # 公开站点在 Vite 构建后核对整包。这里仅交付通过哈希和逐点反算的高程。
+            stage.rename(out)
+            print(f"{len(blocks)} 块 · 地形 {manifest['bytes']:,} 字节")
+            return
         with tarfile.open(Path(tmp) / 'measure.tar.gz', 'w:gz', format=tarfile.USTAR_FORMAT, compresslevel=9) as tar:
             tar.add(stage, arcname='.')
         size = (Path(tmp) / 'measure.tar.gz').stat().st_size

@@ -21,6 +21,8 @@
     "dev": "node scripts/sync-docs.mjs && vite --host 127.0.0.1",
     "prebuild": "node scripts/check-data.mjs",
     "build": "node scripts/sync-docs.mjs && tsc --noEmit && vite build && node scripts/build-aotai.mjs",
+    "build:pages": "node scripts/setup.mjs --pages",
+    "test:pages": "node --experimental-strip-types --test tests/pages/*.test.ts",
     "preview": "vite preview --host 127.0.0.1",
     "prepare:aotai": "node scripts/prepare-aotai.mjs",
     "precheck": "node scripts/check-data.mjs",

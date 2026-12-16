@@ -2,6 +2,10 @@
 
 用 Three.js 在浏览器里探索真实高程。可以从全国地势飞近珠峰，沿长江穿过三峡，也可以走进秦岭，背包徒步或展开翼装。
 
+**[在线探索 3D 地图](https://chenjinbo94bit-alt.github.io/shanchuan-3d/)**　·　**[鳌太线徒步](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html)**　·　**[翼装飞行](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html#wingsuit)**
+
+无需下载或登录。建议使用开启硬件加速的桌面浏览器。在线版保留真实高程、珠峰近景与三峡河道。部分河段采用全国尺度概略线形，秦岭溪流依据高程模拟。详见[在线版数据说明](docs/pages-data.md)。
+
 [快速启动](#快速启动) · [数据与许可](THIRD_PARTY.md) · [参与共创](CONTRIBUTING.md) · [提出问题](https://github.com/chenjinbo94bit-alt/shanchuan-3d/issues)
 
 ![珠峰北壁。地形来自 Terrarium，岩雪纹理来自 2025 年 1 月的 Sentinel-2 影像。](docs/images/everest.jpg)
@@ -38,9 +42,22 @@ npm run dev
 | 从山上走到星空下 | 点地图底部「鳌太线」。WASD 跟随视角行走，拖动转向，C 切换视角，V 换起点，J 体验一昼夜，G 摄影。 |
 | 从云端滑翔 | 徒步页点「翼装飞行」。空格起飞或开伞，A / D 转向，W / S 调整俯仰，按住 Shift 加速，P 暂停。 |
 
-也可用首页的 `/#everest`、`/aotai.html` 和 `/aotai.html#wingsuit` 直达场景。
+也可以直达[珠峰近景](https://chenjinbo94bit-alt.github.io/shanchuan-3d/#everest)、[鳌太线徒步](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html)和[翼装飞行](https://chenjinbo94bit-alt.github.io/shanchuan-3d/aotai.html#wingsuit)。
 
 **精度和用途**　目录含 14 条山脉、20 处名山和山峰、12 组河流和水系、11 个地貌单元。山脉轴线为示意。地形由真实 DEM 采样生成，全国与局部细节的分辨率不同。地名、边界与岛屿受数据比例尺限制。地图用于地理学习和交互实验。鳌太线是虚拟场景，没有实地轨迹，不能用于导航、飞行训练或判断保护区通行条件。
+
+## 构建在线版
+
+在干净克隆中运行以下命令即可单独复现在线版。首次构建下载约 272 MiB 原始高程，按 SHA-256 校验并复用已有瓦片。脚本会在虚拟环境中安装压缩所需的 Pillow，无需先下载完整版河网。
+
+```sh
+npm ci
+npm run build:pages
+npm run test:pages
+python3 -m http.server 4173 --bind 127.0.0.1 --directory dist-pages
+```
+
+打开 [http://127.0.0.1:4173/](http://127.0.0.1:4173/)。`master` 保留源码，`gh-pages` 仅发布通过验证的 `dist-pages/` 内容，包含 `.nojekyll`。构建和测试命令不会自动推送。更新前请按实际部署子路径检查两个入口、搜索、长江与珠峰飞越、林下和溪流场景、翼装起飞与开伞。
 
 ## 数据准备与排错
 
@@ -58,7 +75,7 @@ npm run build
 npm run preview
 ```
 
-生产构建生成 `dist/`，含全国图和鳌太线两个入口，需用 HTTP 服务从站点根目录提供。构建结果包含本机生成的地理数据，公开部署前须单独核对数据分发条件和地图使用要求。
+完整版构建生成 `dist/`，含全国图和鳌太线两个入口，需用 HTTP 服务从站点根目录提供。构建结果包含本机生成的地理数据，公开部署前须单独核对数据分发条件和地图使用要求。
 
 欢迎从一次地理纠错、一个浏览器问题或一段新旅程开始。请看[贡献指南](CONTRIBUTING.md)和[现有议题](https://github.com/chenjinbo94bit-alt/shanchuan-3d/issues)。
 

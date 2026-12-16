@@ -27,7 +27,7 @@ export class Director {
   this.view={x:map.controls.target.x,z:map.controls.target.z,radius:clamp(map.distance(),8,115),pitch:64,yaw:map.bearing()};
   if(route==='yangtze'){
    const lines=map.style.vectors.filter(v=>v.id==='yangtze'&&v.kind==='rivers').flatMap(v=>v.points);
-   this.river=new RiverCamera(riverPath(lines));
+   this.river=new RiverCamera(riverPath(lines,import.meta.env.MODE==='pages'?'pages':'local'));
   }
   this.route=route;
   this.playing=route!=='free'&&!reduced.matches;

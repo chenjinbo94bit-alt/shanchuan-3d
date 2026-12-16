@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """从交付的真实DEM采样剖面；只读本地瓦片，不人工指定或平滑高程。"""
-import pathlib,json,math,struct,zlib,hashlib
+import pathlib,json,math,struct,zlib,hashlib,sys
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ROUTE=[[82,33],[90,33],[98,32],[104.1,30.7],[110.2,31],[114.3,30.6],[121.4,31.2]]
 cache={};files={}
@@ -48,5 +48,6 @@ for i in range(512):
  if samples:cumulative+=distance([samples[-1]['lon'],samples[-1]['lat']],p)
  samples.append(dict(lon=round(p[0],6),lat=round(p[1],6),km=round(cumulative,3),elevation=round(elevation(*p),2)))
 out=dict(source='Mapzen Terrarium / AWS Terrain Tiles',sourceZoom=6,horizontalCRS='EPSG:4326',heightUnit='metre',accessed='2026-11-26',route=ROUTE,samples=samples,sourceFiles=files,method='z6原始米值双线性采样；512点；沿折线累计球面距离；未按阶梯平滑或塑形')
-(ROOT/'public/data/profile.json').write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
+target=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else ROOT/'public/data/profile.json'
+target.write_text(json.dumps(out,ensure_ascii=False,separators=(',',':'))+'\n')
 print(json.dumps({'samples':len(samples),'tiles':len(files),'km':cumulative,'min':min(s['elevation'] for s in samples),'max':max(s['elevation'] for s in samples)},ensure_ascii=False))

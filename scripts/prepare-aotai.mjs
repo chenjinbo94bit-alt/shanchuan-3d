@@ -73,6 +73,6 @@ header.writeDoubleLE(spacing,12);header.writeUInt32LE(firstX*256,20);header.writ
 header.writeUInt16LE(cols*rows,28);
 const raw=Buffer.concat([header,...[xs,ys,elevations,light,sky,slope].map(a=>Buffer.from(a.buffer))]);
 const data=gzipSync(raw,{level:9});
-const file=new URL('../public/data/aotai.bin',import.meta.url);
+const file=process.argv[2]??new URL('../public/data/aotai.bin',import.meta.url);
 writeFileSync(file,data);
 console.log({raster:[width,height],mesh:[xs.length,ys.length],count,spacing,bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')});

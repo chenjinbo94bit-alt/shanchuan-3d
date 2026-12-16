@@ -33,7 +33,8 @@ function readBlock(name:string){
 }
 
 export async function readAsset(url:string,signal:AbortSignal):Promise<Response>{
- if(!portable)return fetch(url,{signal});
+ // 内置数据相对于页面目录加载，避免静态托管的项目子路径丢失。外部影像和离线包仍用原地址。
+ if(!portable)return fetch(/^\/(?!\/)/.test(url)?'.'+url:url,{signal});
  signal.throwIfAborted();
  if(!/^\/(?:imagery\/(?:\d+\/\d+\/\d+\.jpg|everest\.webp)|data\/[\w-]+\.(?:geo)?json|terrain\/(?:manifest\.json|\d+\/\d+\/\d+\.(?:png|bin)))$/.test(url)){
   throw new Error('离线包中没有该资源');

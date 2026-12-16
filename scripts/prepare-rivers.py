@@ -3,28 +3,12 @@
 import argparse, collections, json, math, pathlib
 import shapefile
 from hydro import CACHE, verified
+from river_inputs import INPUT, TARGETS, yangtze_main
 from shapely.geometry import LineString, Point, shape, mapping
 from shapely.strtree import STRtree
 from shapely.ops import substring
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-INPUT = ROOT / 'scripts' / 'input'
-
-TARGETS = {
- 'yangtze': ('长江', ['Tuotuo','Tongtian','Jinsha','Chang Jiang','Yangtze']),
- 'yellow': ('黄河', ['Huang']),
- 'pearl': ('珠江水系', ['Nanpan','Hongshui','Quan','Xun','Xi','Bei','Dong','You','Yong','Yu','Zuo','Duliu','Liu','Rong']),
- 'amur': ('黑龙江', ['Amur','Heilong Jiang']),
- 'songhua': ('松花江', ['Erdao','Di’er Songhua','Songhua']),
- 'liao': ('辽河', ['Xar Moron','Liao','Xiliao']),
- 'hai': ('海河水系', ['Hai','Yongding','Sanggan','Zhang']),
- 'huai': ('淮河', ['Huai','Hudi']),
- 'mekong': ('澜沧江—湄公河', ['Lancang','Mekong']),
- 'salween': ('怒江—萨尔温江', ['Nu','Salween']),
- 'brahmaputra': ('雅鲁藏布江—布拉马普特拉河', ['Maquan','Yarlung','Dihang','Brahmaputra']),
- 'tarim': ('塔里木河', ['Tarim']),
-}
-
 def read_rows(base):
  rows=[]
  fields=['HYRIV_ID','NEXT_DOWN','UPLAND_SKM','ORD_CLAS','LENGTH_KM']
@@ -45,27 +29,8 @@ def read_rows(base):
 
 def replace_yangtze_with_osm(result, rows, base):
  """以具有真实共享节点的 OSM 长江主干替换重叠粗河网，避免显示双线。"""
- raw=json.load((INPUT/'yangtze-osm.json').open(encoding='utf-8'))
- nodes={e['id']:e for e in raw['elements'] if e['type']=='node'}
- ways={e['id']:e for e in raw['elements'] if e['type']=='way'}
- relation=next(e for e in raw['elements'] if e['type']=='relation' and e['id']==9392345)
- assert relation['tags']['name']=='长江' and relation['tags']['waterway']=='river'
- main=[ways[m['ref']] for m in relation['members'] if m['type']=='way' and m['role']=='main_stream']
- adjacent=collections.defaultdict(list)
- for way in main:
-  adjacent[way['nodes'][0]].append(way)
-  adjacent[way['nodes'][-1]].append(way)
- ends=[n for n,values in adjacent.items() if len(values)==1]
- assert len(ends)==2 and all(len(v)<=2 for v in adjacent.values())
- current=min(ends,key=lambda n:nodes[n]['lon']);visited=set();ordered=[];osm_ids=[]
- while True:
-  candidates=[w for w in adjacent[current] if w['id'] not in visited]
-  if not candidates:break
-  way=candidates[0];visited.add(way['id']);osm_ids.append(way['id'])
-  sequence=way['nodes'] if way['nodes'][0]==current else list(reversed(way['nodes']))
-  ordered.extend(sequence if not ordered else sequence[1:]);current=sequence[-1]
- assert len(visited)==len(main), 'OSM 主干必须为单条共享节点连通链'
- coordinates=[[nodes[n]['lon'],nodes[n]['lat']] for n in ordered]
+ osm=yangtze_main(max(f['id'] for f in result)+1)
+ coordinates=osm['geometry']['coordinates'][0]
  start=Point(coordinates[0]);lookup={r['HYRIV_ID']:(r,p) for r,p in rows}
  hydro=[f for f in result if f['properties']['id']=='yangtze' and 'HydroRIVERS' in f['properties']['source']]
  selected={n for f in hydro for n in f['properties']['hyriv_ids']}
@@ -85,9 +50,8 @@ def replace_yangtze_with_osm(result, rows, base):
    kept_ids.append(source_id);kept_lines.append(line)
   feature['properties']['hyriv_ids']=kept_ids
   feature['geometry']['coordinates']=kept_lines
- osm={'type':'Feature','id':max(f['id'] for f in result)+1,'properties':{'id':'yangtze','name':'长江','rank':1,'source':'© OpenStreetMap contributors — Yangtze relation 9392345','source_url':'https://www.openstreetmap.org/relation/9392345','license':'ODbL 1.0','license_url':'https://opendatacommons.org/licenses/odbl/1-0/','attribution':'© OpenStreetMap contributors','acquired':'2026-11-26','relation_version':relation['version'],'relation_timestamp':relation['timestamp'],'source_resolution':'Community-mapped river geometry; accuracy varies','osm_way_ids':osm_ids,'lock_way_ids':[w['id'] for w in main if w.get('tags',{}).get('lock')=='yes']},'geometry':{'type':'MultiLineString','coordinates':[coordinates]}}
  result.append(osm)
- validation={'relation':9392345,'version':relation['version'],'timestamp':relation['timestamp'],'main_ways':len(main),'points':len(coordinates),'all_ways_connected':True,'removed_hydrorivers_reaches':len(removed&selected),'retained_hydrorivers_reaches':sum(len(f['properties']['hyriv_ids']) for f in hydro),'join_gap_degrees':gap,'upstream':coordinates[0],'mouth':coordinates[-1],'lock_way_ids':osm['properties']['lock_way_ids']}
+ validation={'relation':9392345,'version':osm['properties']['relation_version'],'timestamp':osm['properties']['relation_timestamp'],'main_ways':len(osm['properties']['osm_way_ids']),'points':len(coordinates),'all_ways_connected':True,'removed_hydrorivers_reaches':len(removed&selected),'retained_hydrorivers_reaches':sum(len(f['properties']['hyriv_ids']) for f in hydro),'join_gap_degrees':gap,'upstream':coordinates[0],'mouth':coordinates[-1],'lock_way_ids':osm['properties']['lock_way_ids']}
  (base/'osm-validation.json').write_text(json.dumps(validation,ensure_ascii=False,indent=2)+'\n')
  print('OSM replacement:',validation)
 

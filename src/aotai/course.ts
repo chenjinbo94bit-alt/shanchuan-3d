@@ -2,7 +2,6 @@ import {Vector3} from 'three';
 import {clamp,ease,mix,type Relief} from './relief.ts';
 import channel from './stream-data.json' with {type:'json'};
 
-export const streamId=channel.hydroRiversId;
 export function riverPoint(field:Relief,index:number){
  const [i,j]=channel.vertices[index];
  const {x,z}=field.fromRaster(i,j);

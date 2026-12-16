@@ -16,15 +16,22 @@ function run(command, ...args) {
   if (result.status !== 0) process.exit(result.status || 1);
 }
 
-console.log('准备本地数据。高程和河网遵循独立使用条款，详见 THIRD_PARTY.md。');
+const pages = process.argv.includes('--pages');
+console.log(pages ? '准备公开版高程和河网。' : '准备本地数据。高程和河网遵循独立使用条款，详见 THIRD_PARTY.md。');
 if (!existsSync(new URL('../' + python, import.meta.url))) run(system, '-m', 'venv', '.venv');
-run(python, '-m', 'pip', 'install', '--disable-pip-version-check', '--only-binary=:all:', '-r', 'requirements.txt');
+run(python, '-m', 'pip', 'install', '--disable-pip-version-check', '--only-binary=:all:', '-r', 'requirements.txt', ...(pages ? ['Pillow>=10,<14'] : []));
 
 // 先校验可复用的原件。所有下载都由显式的 setup 命令触发，安装 npm 依赖不访问数据源。
 run(python, 'scripts/prepare-terrain.py');
-run(python, 'scripts/hydro.py');
-run(python, 'scripts/prepare-rivers.py');
-run(python, 'scripts/prepare-profile.py');
-run(python, 'scripts/prepare-aotai-stream.py', '.cache/hydro/as.zip');
-run(process.execPath, 'scripts/prepare-aotai.mjs');
-console.log('数据准备完成。执行 npm run dev 即可打开地图。');
+// 公开构建从原始高程和可公开分发的河网独立生成，不读取本地版的水文文件。
+if (pages) {
+  const { buildPages } = await import('./build-pages.mjs');
+  await buildPages(python);
+} else {
+  run(python, 'scripts/hydro.py');
+  run(python, 'scripts/prepare-rivers.py');
+  run(python, 'scripts/prepare-profile.py');
+  run(python, 'scripts/prepare-aotai-stream.py', '.cache/hydro/as.zip');
+  run(process.execPath, 'scripts/prepare-aotai.mjs');
+  console.log('数据准备完成。执行 npm run dev 即可打开地图。');
+}

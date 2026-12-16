@@ -32,21 +32,22 @@ export class FlightHeight {
  }
 }
 
-// 源文件内 HydroRIVERS 各段并不按沿河顺序存储。只接受一条端点精确相接的主干，
-// 宜宾以下切换到 OSM 主干。小于一公里的两个来源接缝只用于镜头过渡，不写回河道图层。
-export function riverPath(lines:Pair[][]){
+// 两种河网均按共享端点恢复主干。公开版在金沙江有一处原始断点，宜宾换源时
+// 又有约 2.13 个墨卡托千米的偏差。接缝仅用于过渡镜头，不写回地图或放宽其它段。
+export function riverPath(lines:Pair[][],source:'local'|'pages'='local'){
+ const limits=source==='pages'?[1,2.2]:[1];
  const starts=new Map<string,Pair[]>(),ends=new Set<string>();
  for(const l of lines){
   if(l.length<2||starts.has(l[0].join()))throw Error('长江主干存在空段或分汊');
   starts.set(l[0].join(),l);ends.add(l.at(-1)!.join());
  }
  const heads=[...starts.keys()].filter(k=>!ends.has(k));
- if(heads.length!==2)throw Error('长江主干起止点不唯一');
+ if(heads.length!==limits.length+1)throw Error('长江主干起止点不唯一');
  heads.sort((a,b)=>starts.get(a)![0][0]-starts.get(b)![0][0]);
  const path:Pair[]=[];
- for(const head of heads){
+ for(const [i,head] of heads.entries()){
   let key=head;
-  if(path.length&&gap(path.at(-1)!,starts.get(key)![0])>1)throw Error('长江主干数据接缝过大');
+  if(path.length&&gap(path.at(-1)!,starts.get(key)![0])>limits[i-1])throw Error('长江主干数据接缝过大');
   path.push(starts.get(key)![0]);
   while(starts.has(key)){
    const line=starts.get(key)!;
